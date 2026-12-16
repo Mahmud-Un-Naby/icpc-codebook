@@ -1,98 +1,97 @@
 # ICPC Dhaka Regional codebook
 
-**Scope confirmed.** We will prepare and test the C++ code first, then format the PDF. The list includes the original topics, all six additions, and the extra topics previously listed for spare space. Decide how much fits in print after team practice.
-
-## Template choices
-
-- **Use the team's CSES submissions first.** Keep familiar names, indices, function signatures and control flow. Record the source problem for each adapted snippet. For topics without a submission, use a short, readable implementation.
-- **Keep both segment trees.** The iterative template assigns a point. The recursive template takes the maximum of the old and new values. Keep lazy propagation as a separate entry.
-- **Keep raw submissions local.** The Git-ignored `cses/` folder is for comparing source files. Share only the selected codebook templates.
+**First draft ready for team review.** All requested topics and additions have code or a formula sheet. Use the checkboxes under Contents to mark entries the team has reviewed for print. Retain both binary lifting and both recursive segment tree templates until then.
 
 ## Progress
 
 - [x] Inspect existing files and create the shared GitHub repository.
-- [x] Confirm the list, template preferences and both segment tree versions.
-- [ ] Match CSES submissions to topics and identify missing templates.
-- [ ] Write or adapt the code and prepare both formula sheets.
-- [ ] Test the entries and try using them in a team practice session.
-- [ ] Check regional reference rules, then lay out and proofread the PDF.
+- [x] Confirm the original list, all six suggested additions and the extra topics.
+- [x] Match accepted CSES solutions to topics. Keep original submissions in the Git-ignored `cses/` folder.
+- [x] Prepare C++ drafts and two formula sheets.
+- [x] Compile with GNU C++17 and run [local checks](tests/check.sh).
+- [ ] Compare alternatives in team practice and mark the entries below.
+- [ ] Check regional reference rules, then format and proofread the PDF.
+
+## Decisions for practice
+
+| Topic | Keep for comparison | What to check |
+| --- | --- | --- |
+| Binary lifting | Counting Paths and Distance Queries | Table orientation and missing-ancestor sentinel |
+| Recursive segment tree | CSES assignment and preli point maximum | Does a smaller update replace the old value? |
+| Segment tree layout | Iterative and recursive | Which version is easier to adapt under time pressure? |
+| Suffix array | Saved rank levels | Compare the memory cost with Kasai plus RMQ if needed |
+| Deep recursion | Familiar DFS implementations | Check stack limits on long chains before a contest |
+| Page budget | All drafts | Decide what fits after checking the regional rules |
 
 ## Contents
 
-Check an entry after testing it. Links open files in this repository. Paths starting with `../` refer to local candidates.
+Problem names and IDs identify the CSES sources. Checkboxes mean **team review complete**. See [usage and tests](README.md) for dependencies and conventions.
 
 ### 1. Data structures and hashing
 
-- [ ] **DSU** — path compression, union by size and component size.
-- [ ] **Sparse table** — static min, max or GCD queries. State when overlapping blocks are valid.
-- [ ] **Fenwick tree** — prefix sums, inversion counting and kth item with nonnegative frequencies.
-- [ ] **Iterative segment tree** — [point assignment and range maximum](SegTree.cpp), also used in HLD.
-- [ ] **Recursive segment tree** — point `chmax` and range maximum. Start from `../icpc_preli_2026/a.cpp` and fix the update so it visits just one branch.
-- [ ] **Lazy segment tree** — range addition, assignment and sum. Document the order of pending operations.
-- [ ] **XOR basis** — insert, test representability, get rank and maximize XOR.
-- [ ] **Custom hash** — SplitMix64 with a seed from `chrono::steady_clock`, fixed for the run.
+- [ ] **[DSU](DSU.cpp)** — Road Construction (1676). Union by size, component size and largest component.
+- [ ] **[Sparse table](SparseTable.cpp)** — Static Range Minimum Queries (1647). Inclusive `fastQuery(L,R)` for min, max or GCD.
+- [ ] **[Fenwick tree](Fenwick.cpp)** — Forest Queries II (1739). 1D and 2D inclusive sums, inversion counting and frequency selection.
+- [ ] **[Iterative segment tree](SegTree.cpp)** — Path Queries II (2134). Point assignment and maximum over `[L,R)`.
+- [ ] **[Recursive segment tree · assignment](SegTreeRecursive.cpp)** — Dynamic Range Sum Queries (1648). Point assignment and range sum over `[l,r)`.
+- [ ] **[Recursive segment tree · chmax](SegTreeChmax.cpp)** — Preli variant. Point maximum and range maximum, initially zero.
+- [ ] **[Lazy segment tree](SegTreeLazy.cpp)** — Range Updates and Sums (1735). Range add, set and sum. Zero is a valid assignment.
+- [ ] **[XOR basis](XorBasis.cpp)** — Insert, test representability, get rank and maximize XOR.
+- [ ] **[Custom hash](CustomHash.cpp)** — SplitMix64 with a seed from `chrono::steady_clock`, fixed for the run.
 
 ### 2. Trees
 
-- [ ] **Binary lifting** — kth ancestor, LCA and distance. Define what happens above the root.
-- [ ] **Heavy-light decomposition (HLD)** — [current solution](HLD.cpp) with path maximum, point updates, LCA and kth ancestor. Show how edge values change the last interval.
-- [ ] **Tree rerooting** — a two-pass example with distance sums, then the prefix/suffix method for excluding one child.
-- [ ] **Centroid decomposition** — [unfinished draft](Centroid-Decomposition.cpp). Fix the tree input loop and agree on an example. Nearest marked vertex is a useful first choice.
+- [ ] **[Binary lifting · BinaryLift](BinaryLift.cpp)** — Counting Paths (1136). `up[k][v]`, `kth_ancestor` returns −1 above the root.
+- [ ] **[Binary lifting · Binary_Lift](Binary_Lift.cpp)** — Distance Queries (1135). `up[v][k]`, `kth_Ancestor` returns −2 for one-based output.
+- [ ] **[Heavy-light decomposition (HLD)](HLD.cpp)** — Path Queries II (2134). Path maximum, point updates, LCA, kth ancestor and edge indexing.
+- [ ] **[Tree rerooting](Reroot.cpp)** — Tree Distances II (1133). Distance sums for each root and a note on prefix/suffix merges.
+- [ ] **[Centroid decomposition](Centroid-Decomposition.cpp)** — Fixed-Length Paths I (2080). Count pairs at distance k and avoid pairs from the same child.
 
 ### 3. Graphs, flow and assignment
 
-- [ ] **0–1 BFS** — deque for edge weights 0 and 1.
-- [ ] **Dijkstra** — nonnegative edge weights, stale entries and path recovery.
-- [ ] **Bridges and articulation points** — low-link DFS with edge IDs for parallel edges.
-- [ ] **Kosaraju** — strongly connected components (SCCs) and component numbering order.
-- [ ] **2-SAT** — reuse Kosaraju. Show literal encoding, clauses, forced values and assignment recovery.
-- [ ] **Dinic** — `../Dinic.cpp` includes residual reachability for min-cut. Check capacity types throughout.
-- [ ] **Hungarian algorithm** — minimum-cost assignment, rectangular input and recovery of the chosen pairs.
+- [ ] **[0–1 BFS](ShortestPaths.cpp)** — deque for edge weights 0 and 1.
+- [ ] **[Dijkstra](ShortestPaths.cpp)** — Shortest Routes I (1671). Nonnegative weights and path recovery.
+- [ ] **[Bridges and articulation points](LowLink.cpp)** — low-link DFS with edge IDs for parallel edges.
+- [ ] **[Kosaraju](Kosaraju.cpp)** — Planets and Kingdoms (1683). Component IDs increase along condensation edges.
+- [ ] **[2-SAT](TwoSat.cpp)** — Giant Pizza (1684). Even literals are negative, odd literals positive.
+- [ ] **[Dinic](Dinic.cpp)** — Download Speed (1694) and Police Chase (1695). 64-bit capacities and residual min-cut.
+- [ ] **[Hungarian algorithm](Hungarian.cpp)** — minimum-cost assignment, rectangular input and recovery of the chosen pairs.
 
 ### 4. Strings
 
-- [ ] **Z-function** — define `z[0]` and show pattern matching.
-- [ ] **KMP** — prefix function and overlapping matches.
-- [ ] **Trie** — insertion, exact word and prefix counts. Confirm the alphabet.
-- [ ] **Aho–Corasick** — failure links, transitions and per-pattern occurrence counts.
-- [ ] **Manacher** — odd and even palindrome radii and substring tests.
-- [ ] **Rolling hash** — double hashing in `../j.cpp` with substring queries by start and length.
-- [ ] **Rabin–Karp** — reuse the rolling hash for pattern search and explain collision handling.
-- [ ] **Suffix array** — doubling in `../SuffixArray.cpp` with ranks, substring comparison and LCP queries. Decide whether to keep all rank levels or use Kasai's LCP array to save space.
+- [ ] **[Z-function](Z.cpp)** — Finding Borders (1732) and String Matching (1753). `z[0] = 0`, match lengths may exceed the pattern length.
+- [ ] **[KMP](KMP.cpp)** — prefix function and overlapping matches.
+- [ ] **[Trie](Trie.cpp)** — Word Combinations (1731). Exact and prefix counts with duplicates, lowercase a–z.
+- [ ] **[Aho–Corasick](AhoCorasick.cpp)** — Lowercase transitions, failure links and counts per pattern.
+- [ ] **[Manacher](Manacher.cpp)** — odd and even palindrome radii and substring tests.
+- [ ] **[Rolling hash](RollingHash.cpp)** — Double hash with a shared randomized base. Query by start and length.
+- [ ] **[Rabin–Karp](RollingHash.cpp)** — Verify candidate matches against the text. Use KMP for repetitive input.
+- [ ] **[Suffix array](SuffixArray.cpp)** — Doubling with saved rank levels, LCP and substring comparison.
 
 ### 5. Dynamic programming
 
-- [ ] **Matrix chain multiplication** — interval DP, dimension indexing and split reconstruction.
-- [ ] **Divide-and-conquer DP optimization** — recurrence, valid split bounds and the monotone-optimum condition.
-- [ ] **Li Chao tree** — insert lines and query a minimum over an integer domain.
+- [ ] **[Matrix chain multiplication](MatrixChain.cpp)** — interval DP, dimension indexing and split reconstruction.
+- [ ] **[Divide-and-conquer DP optimization](DivideConquerDP.cpp)** — Subarray Squares (2086). Inclusive 1-based cost, nondecreasing optimal splits.
+- [ ] **[Li Chao tree](LiChao.cpp)** — insert lines and query a minimum over an integer domain.
 
 ### 6. Geometry
 
-- [ ] **Geometry helpers** — orientation, segment intersection, polygon area and point-in-polygon tests.
-- [ ] **Fractions** — [stub](Fraction.cpp) and partial type in `../a.cpp`. Normalize exact ratios and compare safely.
-- [ ] **Convex hull** — monotone chain, duplicate points, collinear boundary policy and wide cross products.
+- [ ] **[Geometry helpers](Geometry.cpp)** — CSES 2189–2192. Orientation, segment intersection, twice the area and point-in-polygon.
+- [ ] **[Fractions](Fraction.cpp)** — Normalized finite ratios. Cross products must fit signed 128-bit integers.
+- [ ] **[Convex hull](Geometry.cpp)** — Convex Hull (2195). Include boundary points once, including all-collinear input.
 
 ### 7. Modular arithmetic and number theory
 
-- [ ] **Mint** — struct in `../Mint.cpp` and example with the `i64` alias in `../Avoid_Collision.cpp`. Document the prime-modulus and nonzero-divisor assumptions for division.
-- [ ] **Factorials and inverse factorials** — precompute binomial coefficients with Mint for a prime modulus and a bound below the modulus.
-- [ ] **Extended GCD and generalized CRT** — merge possibly non-coprime congruences. Local candidate in `../Two_chandeliers.cpp`.
-- [ ] **Sieve** — smallest prime factors, repeated factorization and Euler's totient.
-- [ ] **Möbius function** — sieve, divisor sums and a coprime-pair counting example.
-- [ ] **Miller–Rabin** — deterministic witness set for 64-bit integers and overflow-safe modular multiplication.
-- [ ] **Pollard's rho** — share the modular arithmetic and primality test. Retry failed splits and collect prime exponents.
-- [ ] **Number theoretic transform (NTT)** — convolution and the maximum transform length for the chosen modulus.
+- [ ] **[Mint](Mint.cpp)** — Compile-time modulus. Division needs prime modulus and a nonzero divisor.
+- [ ] **[Factorials and inverse factorials](Combinations.cpp)** — Binomial Coefficients (1079). Precompute through a bound below the prime modulus.
+- [ ] **[Extended GCD and generalized CRT](CRT.cpp)** — Merge congruences with non-coprime moduli. The LCM must fit `i64`.
+- [ ] **[Sieve](Sieve.cpp)** — Counting Coprime Pairs (2417). Smallest prime factors, repeated factorization and Euler’s totient.
+- [ ] **[Möbius function](Sieve.cpp)** — Counting Coprime Pairs (2417). Möbius recurrence and coprime index pairs.
+- [ ] **[Miller–Rabin](MillerRabin.cpp)** — Next Prime (3396). Expanded to [deterministic 64-bit bases](https://cp-algorithms.com/algebra/primality_tests.html).
+- [ ] **[Pollard's rho](PollardRho.cpp)** — Retry failed splits and collect prime exponents with Miller–Rabin.
+- [ ] **[Number theoretic transform (NTT)](NTT.cpp)** — Modular convolution with Mint, modulus 998244353 and length up to 2²³.
 
 ### 8. Formula sheets
 
-- [ ] **Number theory** — GCD and LCM identities, divisor count and sum, Euler's totient, Möbius inversion, modular inverse conditions, Legendre's formula and lifting the exponent (LTE).
-- [ ] **Combinatorics** — binomial identities, stars and bars with bounds, inclusion–exclusion, derangements, Catalan numbers, Stirling numbers, Cayley's formula and Burnside's lemma.
-
-Give each formula its assumptions and one short cue for when to use it.
-
-## How we will prepare each entry
-
-1. Start from the preferred submission where available. For new code, follow the local style of `work()`, `i64`, `i128`, zero-based indices and half-open ranges `[l, r)`. Preserve exceptions in familiar templates.
-2. Keep one copy of shared code. Build SegTree before HLD, Kosaraju before 2-SAT, rolling hash before Rabin–Karp, and Miller–Rabin before Pollard's rho.
-3. Record dependencies, time and memory complexity, one example call and the easiest mistake to make.
-4. Compile each snippet with its stated dependencies. Check edge cases and compare against brute force on small random inputs where practical. Verify formula examples by hand.
+- [ ] **[Number theory](NumberTheory.md)** — GCD and LCM identities, divisor count and sum, Euler's totient, Möbius inversion, modular inverse conditions, Legendre's formula and lifting the exponent (LTE).
+- [ ] **[Combinatorics](Combinatorics.md)** — binomial identities, stars and bars with bounds, inclusion–exclusion, derangements, Catalan numbers, Stirling numbers, Cayley's formula and Burnside's lemma.

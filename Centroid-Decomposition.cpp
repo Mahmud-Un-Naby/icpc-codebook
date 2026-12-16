@@ -1,100 +1,82 @@
-#include<bits/stdc++.h>
-#define enl '\n'
-#define all(x) begin(x), end(x)
+#include <bits/stdc++.h>
 using namespace std;
 using i64 = long long;
-using i128 = __int128;
 
-// incomplete
+// Fixed-Length Paths I (2080). count_paths(t, k) counts unordered pairs of
+// distinct vertices k edges apart in an unweighted tree. O(n log n) time, O(n) space.
+i64 count_paths(const vector<vector<int>>& t, int k) {
+    int n = t.size();
+    if (!n || k <= 0) return 0;
+    vector<int> cr(n), sz(n);
 
-void work() {
-    int n;
-    cin >> n;
+    auto fill_size = [&](auto&& self, int i, int par = -1) -> void {
+        sz[i] = 1;
 
-    vector<vector<pair<int, int>>> t(n);
-    
-    for (int i = 0; i < n; i++) {
-        int u, v, w;
-        cin >> u >> v >> w;
-        u--, v--;
-
-        t[u].emplace_back(v, w);
-        t[v].emplace_back(u, w);
-    }
-
-    vector<int> sub(n), removed(n), cd_parent(n);
-
-    auto calc_size = [&](auto&& self, int i, int par) -> void {
-        sub[i] = 1;
-
-        for (auto [j, w] : t[i]) {
+        for (auto j : t[i]) {
             if (j == par) continue;
-            if (removed[j]) continue;
+            if (cr[j]) continue;
 
             self(self, j, i);
-            sub[i] += sub[j];
+            sz[i] += sz[j];
         }
     };
 
-    auto get_centroid = [&](auto&& self, int i, int par, int lim) -> int {
-        for (auto [j, w] : t[i]) {
+    auto get_c = [&](auto&& self, int i, int par, int lim) -> int {
+        for (auto j : t[i]) {
             if (j == par) continue;
-            if (removed[j]) continue;
+            if (cr[j]) continue;
 
-            if (sub[j] > lim) {
+            if (sz[j] > lim)
                 return self(self, j, i, lim);
-            }
         }
-
         return i;
     };
 
-    auto decompose = [&](auto&& self, int entry, int par) -> int {
-        calc_size(calc_size, entry, -1);
-        int c = get_centroid(get_centroid, entry, -1, sub[entry] / 2);
+    i64 ans = 0;
 
-        removed[c] = true;
-        cd_parent[c] = par;
+    auto cd = [&](auto&& self, int root) -> void {
+        fill_size(fill_size, root);
+        int nc = get_c(get_c, root, -1, sz[root] / 2);
 
-        for (auto [j, w] : t[c]) {
-            if (j == par) continue;
-            if (removed[j]) continue;
+        cr[nc] = true;
 
-            self(self, j, c);
+        vector<int> cnt(sz[root]), aux;
+        cnt[0] = 1;
+
+        auto dfs = [&](auto&& celf, int u, int par, int cur) -> void {
+            if (cur > k) return;
+            aux.push_back(cur);
+
+            for (auto v : t[u]) {
+                if (v == par) continue;
+                if (cr[v]) continue;
+                celf(celf, v, u, cur + 1);
+            }
+        };
+
+        for (auto j : t[nc]) {
+            if (cr[j]) continue;
+            aux.clear();
+
+            dfs(dfs, j, -1, 1);
+
+            // Count across different child subtrees before inserting these depths.
+            for (auto d : aux) {
+                if (0 <= k - d and k - d < sz[root]) {
+                    ans += cnt[k - d];
+                }
+            }
+            for (auto d : aux) {
+                cnt[d]++;
+            }
         }
 
-        return c;
+        for (auto j : t[nc]) {
+            if (cr[j]) continue;
+            self(self, j);
+        }
     };
 
-    int root = decompose(decompose, 0, -1);
-
-    int q;
-    cin >> q;
-
-    while (q--) {
-        char op;
-        cin >> op;
-
-        if (op == 'A') {
-            
-        }
-        else {
-            int v;
-            cin >> v;
-            v--;
-
-        }
-    }
-}
-
-int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-
-    int t = 1;
-    //cin >> t;
-
-    while (t--) {
-        work();
-    }
+    cd(cd, 0);
+    return ans;
 }

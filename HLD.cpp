@@ -1,44 +1,9 @@
-//https://cses.fi/problemset/result/18500332/
-
-//task: print the maximum a[i] or the path(u, v) with update
-
-#include<bits/stdc++.h>
+// Path Queries II (2134). O(n) build and memory, O(log^2 n) path query.
+// Store an edge at its deeper endpoint. In the final chain only, skip the LCA
+// by querying [pos[u] + 1, pos[v] + 1). An empty maximum returns INT_MIN.
+#include "SegTree.cpp"
 #define enl '\n'
 #define all(x) begin(x), end(x)
-using namespace std;
-using i64 = long long;
-using i128 = __int128;
-
-struct SegTree {
-    int sz;
-    vector<int> t;
-
-    SegTree(int n) {
-        sz = 1;
-        while (sz < n) sz <<= 1;
-        t.assign(2 * sz, 0);
-    }
-
-    SegTree(vector<int> const& a) : SegTree(a.size()) {
-        for (int i = 0; i < (int)a.size(); i++) t[sz + i] = a[i];
-        for (int x = sz - 1; x >= 1; x--) t[x] = std::max(t[2 * x], t[2 * x + 1]);
-    }
-
-    void update(int i, int v) {
-        int x = sz + i;
-        t[x] = v;
-        for (x >>= 1; x >= 1; x >>= 1) t[x] = std::max(t[2 * x], t[2 * x + 1]);
-    }
-
-    int query(int L, int R) {
-        int res = 0;
-        for (L += sz, R += sz; L < R; L >>= 1, R >>= 1) {
-            if (L & 1) res = std::max(res, t[L++]);
-            if (R & 1) res = std::max(res, t[--R]);
-        }
-        return res;
-    }
-};
 
 void work() {
     int n, m;
@@ -62,7 +27,7 @@ void work() {
 
     auto dfs1 = [&](auto&& self, int i) -> void {
         int mx = 0;
-        
+
         for (auto j : t[i]) {
             if (j == parent[i]) continue;
 
@@ -89,7 +54,7 @@ void work() {
         pos[u] = tame++;
         ord[pos[u]] = u;
         head[u] = h;
-        
+
         if (heavy[u] != -1) {
             self(self, heavy[u], h);
         }
@@ -105,7 +70,7 @@ void work() {
 
     dfs2(dfs2, 0, 0);
 
-    auto lca = [&](int u, int v) -> int {
+    [[maybe_unused]] auto lca = [&](int u, int v) -> int {
 
         while (head[u] != head[v]) {
             if (level[head[u]] < level[head[v]]) {
@@ -122,7 +87,8 @@ void work() {
         return u;
     };
 
-    auto kth_ancestor = [&](int u, int k) -> int {
+    [[maybe_unused]] auto kth_ancestor = [&](int u, int k) -> int {
+        if (k < 0 || k > level[u]) return -1;
         while (true) {
             int h = head[u];
             int len = level[u] - level[h];
@@ -144,7 +110,7 @@ void work() {
     SegTree st(b);
 
     auto query = [&](int u, int v) -> int {
-        int res = 0;
+        int res = INT_MIN;
 
         while (head[u] != head[v]) {
             if (level[head[u]] < level[head[v]]) {

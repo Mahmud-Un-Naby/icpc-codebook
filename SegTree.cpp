@@ -1,10 +1,10 @@
-#include<bits/stdc++.h>
-#define enl '\n'
-#define all(x) begin(x), end(x)
+#ifndef ICPC_SegTree_CPP
+#define ICPC_SegTree_CPP
+#include <bits/stdc++.h>
 using namespace std;
-using i64 = long long;
-using i128 = __int128;
 
+// Path Queries II (2134). SegTree st(a); st.update(i, v); st.query(L, R);
+// Assign then query max on [L,R). O(n) build/space, O(log n) per operation.
 struct SegTree {
     int sz;
     vector<int> t;
@@ -27,7 +27,7 @@ struct SegTree {
     }
 
     int query(int L, int R) {
-        int res = 0;
+        int res = INT_MIN;
         for (L += sz, R += sz; L < R; L >>= 1, R >>= 1) {
             if (L & 1) res = std::max(res, t[L++]);
             if (R & 1) res = std::max(res, t[--R]);
@@ -36,18 +36,4 @@ struct SegTree {
     }
 };
 
-void work() {
-
-}
-
-int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-
-    int t = 1;
-    cin >> t;
-
-    while (t--) {
-        work();
-    }
-}
+#endif
