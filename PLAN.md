@@ -11,8 +11,13 @@
 - [x] Compile with GNU C++17 and run [local checks](tests/check.sh).
 - [x] Compare the current templates with the original solutions and record concrete improvements.
 - [x] Rebuild [centroid decomposition](Centroid-Decomposition.cpp) with iterative walks, a centroid parent tree, two examples and a [guide to adapting them](Centroid-Decomposition.md).
+- [x] Add [digit DP](DigitDP.cpp) with a [guide to changing the state](DigitDP.md) and brute-force comparisons.
+- [x] Add [on-site debugging](Debugging.md), local logging and a reproducible stress test.
+- [x] Check the [Dhaka 2026 on-site reference rules 10–11](https://iubat.ac.bd/icpc/contest/rules).
 - [ ] Compare alternatives in team practice and mark the entries below.
-- [ ] Check regional reference rules, then format and proofread the PDF.
+- [ ] Format and proofread the PDF after team selection.
+
+**Print checklist.** Use at most 25 single-sided A4 or US Letter pages. Put the university and team names at the top left and the page number at the top right of each page. Check readability from 0.5 m without magnification. Keep all notes on the front and every back blank. Submit the reference to the volunteers for inspection on opening day.
 
 ## Implementation review
 
@@ -57,7 +62,7 @@ Keep these edits when copying from older submissions. Some examples use inputs o
 | Segment tree layout | Iterative and recursive | Which version is easier to adapt under time pressure? |
 | Suffix array | Saved rank levels | Compare the memory cost with Kasai plus RMQ if needed |
 | Deep recursion | Familiar DFS implementations | Check stack limits on long chains before a contest |
-| Page budget | All drafts | Decide what fits after checking the regional rules |
+| Page budget | All drafts | Select entries for 25 pages and decide whether the short trace macro is enough for print |
 
 ## Contents
 
@@ -106,6 +111,7 @@ Problem names and IDs identify the CSES sources. Checkboxes mean **team review c
 
 ### 5. Dynamic programming
 
+- [ ] **[Digit DP](DigitDP.cpp)** — Fresh template for Counting Numbers (2220) and digit sums divisible by k. [Adaptation guide](DigitDP.md) covers leading zeros, combined states and distinct digits.
 - [ ] **[Matrix chain multiplication](MatrixChain.cpp)** — interval DP, dimension indexing and split reconstruction.
 - [ ] **[Divide-and-conquer DP optimization](DivideConquerDP.cpp)** — Subarray Squares (2086). Inclusive 1-based cost, nondecreasing optimal splits.
 - [ ] **[Li Chao tree](LiChao.cpp)** — insert lines and query a minimum over an integer domain.
@@ -131,3 +137,9 @@ Problem names and IDs identify the CSES sources. Checkboxes mean **team review c
 
 - [ ] **[Number theory](NumberTheory.md)** — GCD and LCM identities, divisor count and sum, Euler's totient, Möbius inversion, modular inverse conditions, Legendre's formula and lifting the exponent (LTE).
 - [ ] **[Combinatorics](Combinatorics.md)** — binomial identities, stars and bars with bounds, inclusion–exclusion, derangements, Catalan numbers, Stirling numbers, Cayley's formula and Burnside's lemma.
+
+### 9. On-site debugging
+
+- [ ] **[Debugging guide](Debugging.md)** — Quick trace, verdict checklist, sample comparison, optional GDB and sanitizers, and team printouts.
+- [ ] **[Local logger](Debug.cpp)** — `dbg` for expressions and nested containers, `dcheck` for invariants. Both switch off without `-DLOCAL`.
+- [ ] **[Stress testing](Stress.cpp)** — Compare a solution with brute force, save the first counterexample and replay it. Practice on digit DP with `-DDEMO_BUG`.

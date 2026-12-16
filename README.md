@@ -1,8 +1,10 @@
 # ICPC Dhaka Regional codebook
 
-[Topic index and review checklist](PLAN.md) · [Number theory](NumberTheory.md) · [Combinatorics](Combinatorics.md)
+[Topic index and review checklist](PLAN.md) · [On-site debugging](Debugging.md) · [Number theory](NumberTheory.md) · [Combinatorics](Combinatorics.md)
 
 The templates target GNU C++17. Copy the snippet you need into a solution. Most files contain reusable functions or structs. [HLD](HLD.cpp) runs Path Queries II and [centroid decomposition](Centroid-Decomposition.cpp) runs Fixed-Length Paths I. The [centroid guide](Centroid-Decomposition.md) shows what to edit for pair counting and nearest-marked queries.
+
+[Digit DP](DigitDP.cpp) runs Counting Numbers. The [adaptation guide](DigitDP.md) explains the state, transition and acceptance test for other digit restrictions. Practice [finding and replaying a counterexample](Debugging.md#find-a-counterexample-offline) with [Stress.cpp](Stress.cpp), or use [Debug.cpp](Debug.cpp) for local tracing with `-DLOCAL`.
 
 ### Before copying
 
@@ -21,4 +23,4 @@ The templates target GNU C++17. Copy the snippet you need into a solution. Most 
 
 ### Run checks
 
-Run `bash tests/check.sh` in this directory with GCC installed. The script builds into the ignored `build/` directory. It runs [small deterministic and randomized comparisons](tests/check.cpp), [centroid tests](tests/centroid.cpp) including 200,000-node trees, and both standalone drivers. Use the team checklist for practice and final selection.
+Run `bash tests/check.sh` in this directory with GCC installed. The script builds into the ignored `build/` directory. It runs [deterministic and randomized comparisons](tests/check.cpp), [centroid tests](tests/centroid.cpp) including 200,000-node trees, and the standalone solution drivers. It also checks the stress tester's failure and replay behavior and [debug logging](tests/debug.cpp) with and without `-DLOCAL`. Use the team checklist for practice and final selection.

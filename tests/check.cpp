@@ -7,6 +7,7 @@
 #include "../Combinations.cpp"
 #include "../CustomHash.cpp"
 #include "../DSU.cpp"
+#include "../DigitDP.cpp"
 #include "../Dinic.cpp"
 #include "../DivideConquerDP.cpp"
 #include "../Fenwick.cpp"
@@ -287,6 +288,47 @@ void geometry_dp() {
     }
 }
 
+void digit_dp_checks() {
+    assert(count_numbers(0,0)==1 && count_numbers(123,321)==171);
+    assert(count_numbers(10,10)==1 && count_numbers(11,11)==0);
+    assert(count_numbers(100,100)==0 && count_numbers(101,101)==1);
+    assert(count_numbers(-10,-1)==0 && count_numbers(5,4)==0);
+    assert(count_digit_sum(0,99,1000000000)==1 && count_digit_sum(1,99,172)==0);
+
+    // Count each length separately. The first digit and each next digit have 9 choices.
+    uint64_t total=1, ways=1;
+    for (int len=1; len<=18; len++) {
+        ways*=9;
+        total+=ways;
+    }
+    assert(count_numbers(0,1000000000000000000LL)==total);
+    auto any=[](int, int, bool) { return 0; };
+    assert(digit_dp(LLONG_MIN,LLONG_MAX,1,any,[](int){ return true; })==(1ULL<<63));
+
+    // Reject zero digits. Leading padding must never reach step, but zero itself must.
+    auto no_zero=[](int, int d, bool) { return d==0 ? -1 : 0; };
+    assert(digit_dp(0,100,1,no_zero,[](int){ return true; })==90);
+    for (int rep=0; rep<400; rep++) {
+        int l=rnd(10001)-100, r=l+rnd(301), k=1+rnd(40);
+        uint64_t adjacent=0, divisible=0;
+        for (int x=max(0,l); x<=r; x++) {
+            int sum=0, prev=-1, y=x;
+            bool ok=true;
+            do {
+                int d=y%10;
+                sum+=d;
+                if (d==prev) ok=false;
+                prev=d;
+                y/=10;
+            } while (y);
+            adjacent+=ok;
+            divisible+=sum%k==0;
+        }
+        assert(count_numbers(l,r)==adjacent);
+        assert(count_digit_sum(l,r,k)==divisible);
+    }
+}
+
 void math_checks() {
     Combinations<1000000007> c(200);
     assert(c.C(8,3)==56 && c.C(3,4)==0 && c.C(0,0)==1);
@@ -335,5 +377,6 @@ int main() {
     strings();
     geometry_dp();
     math_checks();
+    digit_dp_checks();
     cout << "Checks passed\n";
 }
