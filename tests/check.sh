@@ -23,3 +23,17 @@ INPUT
 )
 [[ $(xargs <<<"$result") == "-2 -8 -3 7" ]]
 echo "HLD passed"
+
+g++ "${flags[@]}" tests/centroid.cpp -o build/centroid-check
+build/centroid-check
+g++ "${flags[@]}" Centroid-Decomposition.cpp -o build/centroid
+result=$(build/centroid <<'INPUT'
+5 2
+1 2
+2 3
+3 4
+3 5
+INPUT
+)
+[[ "$result" == 4 ]]
+echo "Centroid driver passed"

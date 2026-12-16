@@ -2,7 +2,7 @@
 
 [Topic index and review checklist](PLAN.md) · [Number theory](NumberTheory.md) · [Combinatorics](Combinatorics.md)
 
-The templates target GNU C++17. Copy the snippet you need into a solution. Most files contain reusable functions or structs. [HLD](HLD.cpp) is a runnable example with a driver for Path Queries II.
+The templates target GNU C++17. Copy the snippet you need into a solution. Most files contain reusable functions or structs. [HLD](HLD.cpp) runs Path Queries II and [centroid decomposition](Centroid-Decomposition.cpp) runs Fixed-Length Paths I. The [centroid guide](Centroid-Decomposition.md) shows what to edit for pair counting and nearest-marked queries.
 
 ### Before copying
 
@@ -21,4 +21,4 @@ The templates target GNU C++17. Copy the snippet you need into a solution. Most 
 
 ### Run checks
 
-Run `bash tests/check.sh` in this directory with GCC installed. The script builds into the ignored `build/` directory. It runs [small deterministic and randomized comparisons](tests/check.cpp) and a separate HLD input with negative values. Use the team checklist for practice and final selection.
+Run `bash tests/check.sh` in this directory with GCC installed. The script builds into the ignored `build/` directory. It runs [small deterministic and randomized comparisons](tests/check.cpp), [centroid tests](tests/centroid.cpp) including 200,000-node trees, and both standalone drivers. Use the team checklist for practice and final selection.

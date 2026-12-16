@@ -10,6 +10,7 @@
 - [x] Prepare C++ drafts and two formula sheets.
 - [x] Compile with GNU C++17 and run [local checks](tests/check.sh).
 - [x] Compare the current templates with the original solutions and record concrete improvements.
+- [x] Rebuild [centroid decomposition](Centroid-Decomposition.cpp) with iterative walks, a centroid parent tree, two examples and a [guide to adapting them](Centroid-Decomposition.md).
 - [ ] Compare alternatives in team practice and mark the entries below.
 - [ ] Check regional reference rules, then format and proofread the PDF.
 
@@ -22,11 +23,10 @@ These proposed changes keep the public queries and indexing familiar. They are p
 | Priority | Template | Recommended change | Why |
 | --- | --- | --- | --- |
 | 1 | [Recursive range sum](SegTreeRecursive.cpp) | Copy the array into `values` starting at `size - 1`. Pull sums from `size - 2` down to the root at index 0. | Build in O(n) instead of calling `update` n times in O(n log n). The recursive queries and updates stay identical. |
-| 2 | [Centroid decomposition](Centroid-Decomposition.cpp) | In `count_paths`, return 0 for `k >= n`. After `fill_size`, skip components with `sz[root] <= k`. Then allocate `cnt(k + 1)`. | A path of k edges needs at least k + 1 vertices. The depth DFS already stops at k, so the smaller table covers every lookup. Keep the two loops that count before inserting. |
-| 3 | [Distance rerooting](Reroot.cpp) | Add each non-root subtree size to `total_distance[0]` as `fill_subtree_size` returns. Drop `fill_dist_for_root`. | Every edge contributes once per vertex below it. This removes one full DFS and keeps the same reroot formula. |
-| 4 | [Smallest prime factors](Sieve.cpp) | Finish initializing prime entries inside `fill_spf()`. Let `mobius()` compute only Möbius and totient values. | Currently `spf[1009]` stays zero until `mobius()` runs. Copying just the sieve and `factor_small(1009)` would divide by zero. The documented two-call sequence works. |
+| 2 | [Distance rerooting](Reroot.cpp) | Add each non-root subtree size to `total_distance[0]` as `fill_subtree_size` returns. Drop `fill_dist_for_root`. | Every edge contributes once per vertex below it. This removes one full DFS and keeps the same reroot formula. |
+| 3 | [Smallest prime factors](Sieve.cpp) | Finish initializing prime entries inside `fill_spf()`. Let `mobius()` compute only Möbius and totient values. | Currently `spf[1009]` stays zero until `mobius()` runs. Copying just the sieve and `factor_small(1009)` would divide by zero. The documented two-call sequence works. |
 
-In local tests, the first three alternatives reproduced the current segment tree contents for 150 arrays, all distance sums on 150 random trees, and the path counts for 11,625 combinations of trees and distances.
+In local tests, the first two alternatives reproduced the current segment tree contents for 150 arrays and all distance sums on 150 random trees.
 
 ### Changes that depend on contest limits
 
@@ -41,6 +41,7 @@ Keep these edits when copying from older submissions. Some examples use inputs o
 
 | Template | What the original did | What to retain |
 | --- | --- | --- |
+| [Centroid decomposition](Centroid-Decomposition.cpp) | The earlier template only counted paths of one length. | Reuse the iterative core. For k edges, skip components smaller than k + 1 and collect depths only through k. For online queries, build all centroid chains. |
 | [Preli point chmax](SegTreeChmax.cpp) | On two zeros, updating index 0 to 5 also changed index 1 to 5. | Descend into just the child containing the index. |
 | [Lazy segment tree](SegTreeLazy.cpp) | Starting from two zeros, setting the first element to 7 and then both to 0 left a point query returning 7. | Use `has_set` so zero is a valid pending assignment. |
 | [Miller–Rabin](MillerRabin.cpp) | The five-base version classified `2152302898747 = 6763 × 10627 × 29947` as prime. | Keep the 64-bit witness set and widened modular multiplication. |
@@ -80,7 +81,7 @@ Problem names and IDs identify the CSES sources. Checkboxes mean **team review c
 - [ ] **[Binary lifting · Binary_Lift](Binary_Lift.cpp)** — Distance Queries (1135). `up[v][k]`, `kth_Ancestor` returns −2 for one-based output.
 - [ ] **[Heavy-light decomposition (HLD)](HLD.cpp)** — Path Queries II (2134). Path maximum, point updates, LCA, kth ancestor and edge indexing.
 - [ ] **[Tree rerooting](Reroot.cpp)** — Tree Distances II (1133). Distance sums for each root and a note on prefix/suffix merges.
-- [ ] **[Centroid decomposition](Centroid-Decomposition.cpp)** — Fixed-Length Paths I (2080). Count pairs at distance k and avoid pairs from the same child.
+- [ ] **[Centroid decomposition](Centroid-Decomposition.cpp)** — [Adaptation guide](Centroid-Decomposition.md). A counts paths of k edges (CSES 2080). B marks vertices and queries the nearest mark in a weighted tree.
 
 ### 3. Graphs, flow and assignment
 
