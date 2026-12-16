@@ -102,6 +102,45 @@ void ranges() {
     assert(freq[-3]==1);
 }
 
+void range_xor_checks() {
+    // The last 6 is dependent, but it moves the pivot for 3 from index 0 to 1.
+    RangeXorBasis example(vector<int>{6,5,6});
+    assert(example.contains(0,1,3) && !example.contains(1,1,3));
+    assert(example.contains(1,2,3) && !example.contains(2,2,3));
+    assert(!example.contains(1,1,6) && example.contains(2,2,6));
+    assert(example.rank(0,2)==2 && example.rank(1,2)==2);
+
+    mt19937_64 rng(1234);
+    for (int rep=0; rep<100; rep++) {
+        int n=1+rng()%9;
+        vector<uint64_t> a(n);
+        for (auto& x:a) x=rep%2 ? rng() : rng()%32;
+        if (rep==0) a={0,0,1ULL<<63,UINT64_MAX,1ULL<<63,0};
+        RangeXorBasis b(a);
+        IndexedXorBasis sweep;
+        for (int r=0; r<(int)a.size(); r++) {
+            sweep.insert(a[r],r);
+            set<uint64_t> sums{0};
+            for (int l=r; l>=0; l--) {
+                auto prev=sums;
+                for (auto x:prev) sums.insert(x^a[l]);
+                assert((1ULL<<b.rank(l,r))==sums.size());
+                assert(sweep.rank(l)==b.rank(l,r));
+                assert(b.maximum(l,r)==*sums.rbegin());
+                uint64_t seed=rng(), best=0;
+                for (auto x:sums) {
+                    assert(b.contains(l,r,x) && sweep.contains(l,x));
+                    best=max(best,x^seed);
+                }
+                assert(b.maximum(l,r,seed)==best && sweep.maximum(l,seed)==best);
+                for (uint64_t x=0; x<32; x++)
+                    assert(b.contains(l,r,x)==bool(sums.count(x)));
+                assert(b.contains(l,r,seed)==bool(sums.count(seed)));
+            }
+        }
+    }
+}
+
 void trees() {
     for (int n = 1; n <= 42; n++) {
         vector<vector<int>> t(n);
@@ -370,6 +409,7 @@ void math_checks() {
 
 int main() {
     ranges();
+    range_xor_checks();
     trees();
     graphs();
     strings();

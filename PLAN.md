@@ -16,6 +16,7 @@
 - [x] Check the [Dhaka 2026 on-site reference rules 10–11](https://iubat.ac.bd/icpc/contest/rules).
 - [x] Select [BinaryLift.cpp](BinaryLift.cpp) as the sole binary lifting template.
 - [x] Review all 37 [CSES Mathematics tasks](https://cses.fi/problemset/), write [short derivations and formulas](CSESMath.md) and check the samples.
+- [x] Add the [range XOR basis](XorBasis.cpp) and compare both query methods against subset enumeration.
 - [ ] Compare alternatives in team practice and mark the entries below.
 - [ ] Format and proofread the PDF after team selection.
 
@@ -79,6 +80,7 @@ Problem names and IDs identify the CSES sources. Checkboxes mean **team review c
 - [ ] **[Recursive segment tree · chmax](SegTreeChmax.cpp)** — Preli variant. Point maximum and range maximum, initially zero.
 - [ ] **[Lazy segment tree](SegTreeLazy.cpp)** — Range Updates and Sums (1735). Range add, set and sum. Zero is a valid assignment.
 - [ ] **[XOR basis](XorBasis.cpp)** — Insert, test representability, get rank and maximize XOR.
+- [ ] **[Range XOR basis](XorBasis.cpp)** — Swap in the later pivot and filter by left endpoint. [Examples](XorBasis.md) for a sweep by right endpoint and saved prefixes in arbitrary query order.
 - [ ] **[Custom hash](CustomHash.cpp)** — SplitMix64 with a seed from `chrono::steady_clock`, fixed for the run.
 
 ### 2. Trees

@@ -9,7 +9,7 @@ The templates target GNU C++17. Copy the snippet you need into a solution. Most 
 ### Before copying
 
 - Local includes at the top of an entry show its dependencies. Copy each dependency once when submitting a single file.
-- Indices start at zero. Segment tree ranges are half-open. The sparse table and Fenwick sums include both endpoints. Divide-and-conquer DP uses one-based inclusive intervals.
+- Indices start at zero. Segment tree ranges are half-open. The sparse table, Fenwick sums and [range XOR basis](XorBasis.md) include both endpoints. Divide-and-conquer DP uses one-based inclusive intervals.
 - The four segment tree files all define `SegTree`. Choose the update and query operations first.
 - Tree and graph templates use recursive DFS in several places. Check stack capacity for path-shaped inputs.
 - Keep raw personal submissions in `cses/` locally. Only the adapted entries belong in the shared codebook.
