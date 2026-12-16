@@ -1,7 +1,6 @@
 #include <bits/stdc++.h>
 #include "../AhoCorasick.cpp"
 #include "../BinaryLift.cpp"
-#include "../Binary_Lift.cpp"
 #include "../CRT.cpp"
 #include "../Centroid-Decomposition.cpp"
 #include "../Combinations.cpp"
@@ -113,16 +112,15 @@ void trees() {
             t[u].push_back(v);
             t[v].push_back(u);
         }
-        BinaryLift a(t);
-        Binary_Lift b(t);
+        BinaryLift lift(t);
         Reroot r(t);
         for (int u=0; u<n; u++) {
             int x=u, total=0;
             for (int k=0; k<=depth[u]; k++) {
-                assert(a.kth_ancestor(u,k)==x && b.kth_Ancestor(u,k)==x);
+                assert(lift.kth_ancestor(u,k)==x);
                 x=par[x];
             }
-            assert(a.kth_ancestor(u,n)==-1 && b.kth_Ancestor(u,n)==-2);
+            assert(lift.kth_ancestor(u,n)==-1);
             for (int v=0; v<n; v++) {
                 int i=u, j=v;
                 while (i!=j) {
@@ -130,8 +128,8 @@ void trees() {
                     else j=par[j];
                 }
                 int d=depth[u]+depth[v]-2*depth[i];
-                assert(a.lca(u,v)==i && b.lca(u,v)==i);
-                assert(a.distance(u,v)==d && b.distance(u,v)==d);
+                assert(lift.lca(u,v)==i);
+                assert(lift.distance(u,v)==d);
                 total+=d;
                 if (u<v) cnt[d]++;
             }

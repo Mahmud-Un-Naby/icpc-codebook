@@ -1,6 +1,6 @@
 # ICPC Dhaka Regional codebook
 
-**First draft ready for team review.** All requested topics and additions have code or a formula sheet. Use the checkboxes under Contents to mark entries the team has reviewed for print. Retain both binary lifting and both recursive segment tree templates until then.
+**First draft ready for team review.** All requested topics and additions have code or a formula sheet. Use the checkboxes under Contents to mark entries the team has reviewed for print. Retain both recursive segment tree templates until then.
 
 ## Progress
 
@@ -14,6 +14,7 @@
 - [x] Add [digit DP](DigitDP.cpp) with a [guide to changing the state](DigitDP.md) and brute-force comparisons.
 - [x] Add [on-site debugging](Debugging.md), local logging and a reproducible stress test.
 - [x] Check the [Dhaka 2026 on-site reference rules 10–11](https://iubat.ac.bd/icpc/contest/rules).
+- [x] Select [BinaryLift.cpp](BinaryLift.cpp) as the sole binary lifting template.
 - [ ] Compare alternatives in team practice and mark the entries below.
 - [ ] Format and proofread the PDF after team selection.
 
@@ -35,10 +36,10 @@ In local tests, the first two alternatives reproduced the current segment tree c
 
 ### Changes that depend on contest limits
 
-- **Deep chains.** With GCC 13.3, `-O2 -std=gnu++17` and an 8 MiB stack, [HLD](HLD.cpp) and [low-link DFS](LowLink.cpp) crashed on a 100,000-vertex path. Both binary lifting builds ([Counting Paths](BinaryLift.cpp) and [Distance Queries](Binary_Lift.cpp)) and [Dinic](Dinic.cpp) crashed at 200,000. The same inputs passed with 64 MiB. If stack space is tight, use an explicit traversal order for tree preprocessing and explicit DFS frames for low-link and deep flow paths. The contest stack limit remains unverified.
+- **Deep chains.** With GCC 13.3, `-O2 -std=gnu++17` and an 8 MiB stack, [HLD](HLD.cpp) and [low-link DFS](LowLink.cpp) crashed on a 100,000-vertex path. [Binary lifting](BinaryLift.cpp) and [Dinic](Dinic.cpp) crashed at 200,000. The same inputs passed with 64 MiB. If stack space is tight, use an explicit traversal order for tree preprocessing and explicit DFS frames for low-link and deep flow paths. The contest stack limit remains unverified.
 - **Large dictionaries.** For the [trie](Trie.cpp), 26 integer child indices plus two counters took 112 bytes per node here, compared with 216 bytes for pointers and counters. That saves about 99 MiB per million nodes before container overhead. Prefer indices under memory pressure.
 
-Keep both binary lifting layouts for practice. At 200,000 vertices, `up[k][v]` uses 18 inner vectors versus 200,000 for `up[v][k]`. That favors the first for allocation count. The second keeps a vertex's ancestors together. Keep the [suffix array](SuffixArray.cpp) rank levels when constant-time equal-length comparisons matter.
+Keep the [suffix array](SuffixArray.cpp) rank levels when constant-time equal-length comparisons matter.
 
 ### Improvements already in the codebook
 
@@ -57,7 +58,6 @@ Keep these edits when copying from older submissions. Some examples use inputs o
 
 | Topic | Keep for comparison | What to check |
 | --- | --- | --- |
-| Binary lifting | Counting Paths and Distance Queries | Table orientation and missing-ancestor sentinel |
 | Recursive segment tree | CSES assignment and preli point maximum | Does a smaller update replace the old value? |
 | Segment tree layout | Iterative and recursive | Which version is easier to adapt under time pressure? |
 | Suffix array | Saved rank levels | Compare the memory cost with Kasai plus RMQ if needed |
@@ -82,8 +82,7 @@ Problem names and IDs identify the CSES sources. Checkboxes mean **team review c
 
 ### 2. Trees
 
-- [ ] **[Binary lifting · BinaryLift](BinaryLift.cpp)** — Counting Paths (1136). `up[k][v]`, `kth_ancestor` returns −1 above the root.
-- [ ] **[Binary lifting · Binary_Lift](Binary_Lift.cpp)** — Distance Queries (1135). `up[v][k]`, `kth_Ancestor` returns −2 for one-based output.
+- [ ] **[Binary lifting](BinaryLift.cpp)** — Counting Paths (1136). `up[k][v]`, LCA and distance queries. `kth_ancestor` returns −1 above the root.
 - [ ] **[Heavy-light decomposition (HLD)](HLD.cpp)** — Path Queries II (2134). Path maximum, point updates, LCA, kth ancestor and edge indexing.
 - [ ] **[Tree rerooting](Reroot.cpp)** — Tree Distances II (1133). Distance sums for each root and a note on prefix/suffix merges.
 - [ ] **[Centroid decomposition](Centroid-Decomposition.cpp)** — [Adaptation guide](Centroid-Decomposition.md). A counts paths of k edges (CSES 2080). B marks vertices and queries the nearest mark in a weighted tree.
