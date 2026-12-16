@@ -1,0 +1,10 @@
+{
+  "editor.wordWrap": "wordWrapColumn",
+  "editor.wordWrapColumn": 63,
+  "editor.rulers": [63],
+  "editor.wrappingIndent": "none",
+  "editor.tabSize": 2,
+  "editor.fontLigatures": false,
+  "antigravity.enableInlineDiff": false,
+  "tinymist.exportPdf": "onDocumentHasTitle"
+}

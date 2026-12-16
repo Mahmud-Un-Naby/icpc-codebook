@@ -1,0 +1,72 @@
+=== DERIVATIVES & INTEGRALS ===
+$(x^n)' = n x^(n-1)$, $integral x^n d x = x^(n+1)/(n+1)$
+$(e^x)' = e^x$, $integral 1/x d x = ln |x|$
+$(a^x)' = a^x ln a$, $(ln x)' = 1/x$
+$(sin x)' = cos x$, $(cos x)' = -sin x$
+$(tan x)' = sec^2 x$, $(arctan x)' = 1/(1+x^2)$
+$(arcsin x)' = 1/sqrt(1-x^2)$
+$integral ln x d x = x ln x - x$
+$integral e^(a x) sin(b x) d x =$
+  $(e^(a x)(a sin(b x) - b cos(b x))) / (a^2 + b^2)$
+IBP: $integral u d v = u v - integral v d u$
+Leibniz: $d/(d x) integral_(a(x))^(b(x)) f(t) d t =$
+  $f(b(x)) b'(x) - f(a(x)) a'(x)$
+
+=== TAYLOR & MACLAURIN SERIES ===
+$e^x = sum_(n>=0) x^n / n!$
+$sin x = sum_(n>=0) ((-1)^n x^(2n+1)) / (2n+1)!$
+$cos x = sum_(n>=0) ((-1)^n x^(2n)) / (2n)!$
+$-ln(1-x) = sum_(n>=1) x^n / n$ ($|x| < 1$)
+$ln(1+x) = sum_(n>=1) ((-1)^(n-1) x^n) / n$ ($|x| < 1$)
+$arctan x = sum_(n>=0) ((-1)^n x^(2n+1)) / (2n+1)$ ($|x| <= 1$)
+$1/(1-x)^k = sum_(n>=0) binom(n+k-1, k-1) x^n$
+$(1+x)^a = sum_(n>=0) binom(a, n) x^n$
+$(1-4x)^(-1/2) = sum_(n>=0) binom(2n, n) x^n$
+
+=== POWER SUMS & INTERPOLATION ===
+$sum_(k=1)^n k = (n(n+1))/2$
+$sum_(k=1)^n k^2 = (n(n+1)(2n+1))/6$
+$sum_(k=1)^n k^3 = ((n(n+1))/2)^2$
+$sum_(k=1)^n k^4 = (n(n+1)(2n+1)(3n^2+3n-1))/30$
+Faulhaber: $sum_(k=1)^n k^p$ is deg-$(p+1)$ poly
+Lagrange: $n+1$ pts $(x_i, y_i)$:
+  $P(x) = sum_i y_i product_(j!=i) (x-x_j)/(x_i-x_j)$
+  For $x_i = 0..n$: $O(n)$ via prefix/suffix prods
+
+=== SERIES, HARMONIC & FIBONACCI ===
+Geom: $sum_(k=0)^(n-1) r^k = (r^n - 1) / (r - 1)$
+AGP: $sum_(k=0)^(n-1) k r^k$
+  $= (r - n r^n + (n-1) r^(n+1)) / (1-r)^2$
+Abel: $sum a_k b_k = A_n b_n + sum A_k (b_k - b_(k+1))$
+Harmonic: $H_n approx ln n + gamma + 1/(2n) - 1/(12n^2)$
+  $sum_(k=1)^n H_k = (n+1) H_n - n$
+Stirling: $ln(n!) approx n ln n - n + 1/2 ln(2 pi n)$
+  $+ 1/(12n)$
+Fib: $F_(n+m) = F_m F_(n+1) + F_(m-1) F_n$
+  $gcd(F_n, F_m) = F_(gcd(n, m))$
+  $F_(n-1) F_(n+1) - F_n^2 = (-1)^n$
+  $sum_(i=1)^n F_i = F_(n+2) - 1$
+  $sum_(i=1)^n F_i^2 = F_n F_(n+1)$
+  Zeckendorf: unique sum of non-adj Fibs
+
+=== GENERATING FUNCTIONS (OGF / EGF) ===
+OGF ops: $[x^n](A(x)/(1-x)) = sum_(k<=n) a_k$
+  $x A'(x) -> n a_n$; $A(x)/x ->$ shift
+Catalan OGF: $(1 - sqrt(1 - 4x)) / (2x)$
+Fib OGF: $x / (1 - x - x^2)$
+EGF: $A(x) = sum a_n x^n/n!$; $A B ->$ binom conv
+  $e^x$: $1, 1, dots.c$; $(e^x - 1)^k / k! -> S(n,k)$
+  $exp(B(x))$: labeled set of $B$-components
+  $ln(A(x))$: connected comps from all graphs
+
+=== NUMERICAL & ROOTS ===
+Simpson: $integral_a^b f approx (b-a)/6 (f(a)+4f(m)+f(b))$
+  Adaptive: split $m$; stop if $|L+R-W| <= 15 epsilon$
+Newton: $x_(k+1) = x_k - f(x_k) / f'(x_k)$
+Cubic: $a x^3+b x^2+c x+d=0$ (norm b,c,d /= a):
+  $p=c-b^2/3$, $q=(2b^3)/27-(b c)/3+d$, $D=q^2/4+p^3/27$
+  $D>0$: 1 real $root(3, -q/2+s)+root(3, -q/2-s)-b/3$
+  $D<0$: 3 real $2 sqrt(-p/3) cos((t+2 pi k)/3)-b/3$
+    where $cos t = -q / (2 sqrt(-p^3/27))$
+Finite diff: $Delta^k a_n = sum (-1)^j binom(k, j) a_(n+k-j)$
+  deg $d$ poly $=> Delta^(d+1) a_n = 0$

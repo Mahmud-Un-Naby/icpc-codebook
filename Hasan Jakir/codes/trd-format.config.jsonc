@@ -1,0 +1,34 @@
+{
+  "targetDir": "/home/zishan/Documents/codes/CP/TRD/codes",
+  "extensions": [".cpp", ".h"],
+
+  "maxLineLength": 63,
+  "indentSize": 2,
+  "useTabs": false,
+  "trimTrailingSpaces": true,
+
+  "attachOpeningBrace": true,
+  "spaceBeforeOpeningBrace": true,
+  "attachClosingBrace": false,
+  "stackClosingBraces": true,
+  "omitSingleStatementBraces": true,
+  "tightElseChain": true,
+
+  "allowForOnUsedLine": false,
+  "allowWhileOnUsedLine": false,
+  "allowIfOnUsedLine": true,
+  "allowElseOnUsedLine": true,
+  "allowInlineSingleLeafBody": true,
+  "allowInlineShortFunctions": true,
+
+  "spaceAfterSemicolonInFor": true,
+  "spaceAfterSemicolonInStruct": true,
+  "spaceAfterControlKeyword": true,
+  "compactOperators": false,
+  "compactCommas": false,
+
+  "blankLinesInsideBlocks": 0,
+  "blankLinesBetweenBlocks": 0,
+  "blankLinesAtFileEdges": 0,
+  "blankLinesBeforeFunctions": 0
+}

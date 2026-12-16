@@ -1,0 +1,68 @@
+Open .vscode/tasks.json (no spaces in paths):
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build",
+      "type": "shell",
+      "command": "g++",
+      "args": [
+        "-g",
+        "-std=c++20",
+        "-O2",
+        "${file}",
+        "-o",
+        "${fileBasenameNoExtension}.out",
+        "&&",
+        "timeout",
+        "-v",
+        "1s",
+        "./${fileBasenameNoExtension}.out",
+        "<./input.txt>./output.txt"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "clear": true
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}
+
+VSCODE KEYBINDINGS.JSON
+Ctrl+Shift+P -> Open Keyboard Shortcuts (JSON):
+[
+  {
+    "key": "ctrl+shift+x",
+    "command": "workbench.action.tasks.build"
+  }
+]
+! Keep all in one [] pair; no spaces in paths!
+
+BASH CONTEST SETUP
+$ ulimit -s unlimited
+$ alias cdg='g++ -std=c++20 -g -O2 -Wall'
+$ alias cds='g++ -std=c++20 -g -O1 -fsanitize=address,undefined'
+
+Fast contest workspace prep:
+$ mkdir -p p && cd p
+$ for c in {a..m}; do cp ../t.cpp $c.cpp; done
+$ touch in out
+
+STRESS TEST LOOP (BASH)
+Build sol, brute, gen first; then run:
+$ g++ -O2 sol.cpp -o sol
+$ g++ -O2 brute.cpp -o brute
+$ g++ -O2 gen.cpp -o gen
+
+$ for((i=1;;i++)); do
+  ./gen $i > in
+  ./sol < in > o1
+  ./brute < in > o2
+  diff -w o1 o2 || { echo "FAIL $i"; break; }
+  echo "OK $i"
+done

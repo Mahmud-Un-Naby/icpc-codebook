@@ -1,0 +1,51 @@
+=== BEFORE CODING ===
+[ ] Check constraints: N, M, max val, time/mem
+[ ] N=0, N=1, disconnected, self-loop, multiedge
+[ ] Directed vs undirected? 0- vs 1-indexed?
+[ ] Multiple test cases? Sum of N bound?
+[ ] Exact output format: YES/NO, -1, trailing SP
+
+=== BEFORE SUBMIT ===
+[ ] Overflow: a*b, sum, 1LL<<k (NOT 1<<k!), INF
+[ ] Mod: neg (x%M+M)%M, 0^0=1, M=1 edge case
+[ ] Multi-test: cleared ALL globals/arrays/DSU?
+[ ] Bounds: +5 pad? 2*N for segtree/SAM/SA?
+[ ] Graph: size N+1? Tree root=1? Isolates?
+[ ] Precision: long double? eps? clamp acos/sqrt
+[ ] Interactive: endl or fflush(stdout) on ask?
+[ ] Remove debug prints & #define int long long?
+
+=== SAFE 1-LINERS ===
+floor_div(a,b): a/b - ((a^b)<0 && a%b!=0)
+ceil_div(a,b):  a/b + ((a^b)>0 && a%b!=0)
+safe_mod(a,m):  (a%m + m) % m
+safe_acos(x):   acos(clamp(x, -1.0, 1.0))
+safe_sqrt(x):   sqrt(max(0.0, x))
+mid(l, r):      l + ((r - l) >> 1)  (no ovf!)
+
+=== SEARCH PITFALLS ===
+Binary search:
+! Check lo/hi cover invalid/all-valid extremes!
+! Int mid: (l+r)>>1 rounds toward -inf if neg
+! Real BS: fixed 80-100 iters, NOT while(r-l)
+Ternary search:
+! Unimodal only! Flat plateau breaks ternary!
+! Int ternary: stop at r-l<=2, linear scan [l,r]
+
+=== VERDICT TRIAGE ===
+WA:
+! Forgot i64 on intermediate prod / bitshift 1LL
+! Wrong INF (too small -> wrong min; 2*INF ovf!)
+! Unsorted input / duplicate coords / tie-break
+! Stale state across t testcases / wrong mod
+TLE:
+! endl instead of '\n' (flushes buffer 1e5x!)
+! unordered_map hack -> use custom hash/gp_hash
+! O(N^2) vector copy / map inside tight loop
+! O(N) memset inside multi-test with small N
+RTE:
+! Div/mod by 0, clz(0), out-of-bounds idx < 0
+! Stack overflow (deep DFS) -> iter / ulimit
+! Segtree size < 4*N, SAM < 2*N, Trie < N*bits
+MLE:
+! Segtree/SparseTable 2D -> swap dims or int32

@@ -1,0 +1,77 @@
+=== IMPARTIAL GAMES & SPRAGUE-GRUNDY ===
+Normal play: last player to move wins.
+Misere play: last player to move loses.
+P-pos (Cold): prev player wins (all moves -> N).
+N-pos (Hot): next player wins (exists move -> P)
+Terminal state (normal play): P-pos, G = 0.
+
+Sprague-Grundy Theorem:
+  Every finite impartial game == Nim pile G(s):
+  G(s) = mex { G(t) : s -> t }
+  Disjoint sum: G(s1 + s2) = G(s1) ^ G(s2)
+  Win from state s iff G(s) != 0!
+Splitting move (1 state -> multiple subgames):
+  Transition value = G(t1) ^ G(t2) ^ ... ^ G(tk)
+
+=== CLASSIC NIM VARIANTS ===
+Nim: win iff (a1 ^ a2 ^ ... ^ an) != 0.
+Misere Nim:
+  If all piles <= 1: win iff XOR == 0 (even #1s)
+  Else (some pile >= 2): win iff XOR != 0!
+Moore's Nim_k (take from <= k piles per turn):
+  Write piles in binary; win iff for some bit b,
+  count_1(b) % (k + 1) != 0!
+Staircase Nim (shift stones i -> i-1, 0=sink):
+  Equivalent to Nim on ODD-indexed piles only!
+  Win iff XOR_{i odd} a_i != 0.
+Subtraction {1..k}: G(n) = n % (k + 1).
+Take a_i in S: compute G(n) -> find period!
+Turning Turtles (coin flip):
+  Heads at pos i -> Nim pile of size i!
+  Multiple coins flipped -> Nim-product (2D/kD).
+Lasker's Nim (take >=1 OR split pile a->b+c):
+  G(0)=0, G(4k+1)=4k+1, G(4k+2)=4k+2,
+  G(4k+3)=4k+4, G(4k+4)=4k+3 (k>=0).
+
+=== WYTHOFF, EUCLID & CHOMP ===
+Wythoff (2 piles: take from 1, or equal from 2):
+  Cold P-pos (a <= b): a = floor(k * phi),
+  b = floor(k * phi^2) = a + k, k >= 0!
+  phi = (1 + sqrt(5)) / 2.
+Euclid (a >= b > 0, subtract k*b):
+  Win if a == b or a >= 2*b (or check parity).
+Chomp (n x m): 1st wins if (n, m) != (1, 1)
+  (strategy stealing on top-right corner).
+
+=== GREEN HACKENBUSH ===
+Graph rooted at ground; cut edge -> drop float.
+Tree (Colon Principle):
+  G(u) = XOR_{v child of u} (G(v) + 1)
+General Graph (Fusion Principle):
+  Contract any odd cycle -> single edge + self
+  (Wait: even cycle -> single vertex; odd cycle
+  -> vertex with 1 self-loop edge of Grundy 1!).
+  Repeat until tree, then apply Colon Principle!
+
+=== CYCLIC GAMES & PARTIZAN ===
+Games with draws (loopy directed graph):
+  Reverse BFS (retrograde analysis):
+  1. Terminal -> Losing (P).
+  2. Any edge to Losing -> Winning (N).
+  3. All out-edges go to Winning -> Losing (P).
+  4. Unreached states -> Draw!
+
+Matching Game on graph (token, alternate move):
+  Player 1 wins iff graph has NO perfect match
+  (starts on any unmatched vtx; if matched, P2
+  follows matching edge until stuck!).
+
+Partizan games (different moves for L/R):
+  Surreal numbers: L increases, R decreases.
+  Simple eval: sum values; >0 L wins, <0 R wins,
+  =0 2nd wins, fuzzy (||0) 1st wins.
+
+=== CONTEST WORKFLOW ===
+1. Write 15-line brute Grundy DP for n <= 30.
+2. Print G(0..30) -> check period / XOR / mod!
+3. Check small cases (n=0,1,2) & misere switch!

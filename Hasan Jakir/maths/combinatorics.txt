@@ -1,0 +1,92 @@
+=== BINOMIAL & STARS AND BARS ===
+Pascal: $binom(n, k) = binom(n-1, k-1) + binom(n-1, k)$
+Absorption: $k binom(n, k) = n binom(n-1, k-1)$
+Hockey-stick: $sum_(i=r)^n binom(i, r) = binom(n+1, r+1)$
+$sum_(i=0)^k binom(n+i, i) = binom(n+k+1, k)$
+Vandermonde: $sum_k binom(a, k) binom(b, n-k) = binom(a+b, n)$
+$sum_k binom(n, k)^2 = binom(2n, n)$
+$sum_k k binom(n, k) = n dot 2^(n-1)$
+$sum_k k^2 binom(n, k) = n(n+1) 2^(n-2)$
+Stars & bars ($k$ bins, $n$ balls):
+$x_i >= 0$: $binom(n+k-1, k-1)$; $x_i >= 1$: $binom(n-1, k-1)$
+$sum x_i <= n$ ($x_i >= 0$): $binom(n+k, k)$
+Multinomial: $n! / (a_1! a_2! dots.c a_k!)$
+
+=== TWELVEFOLD WAY (N BALLS, K BINS) ===
+L=labeled, U=unlabeled; A=any, I=inj, S=surj
+ #table(columns: 4, inset: 2pt, align: center, stroke: 0.4pt + luma(160), [*B,Bin*], [*Any*], [$<=1$ (I)], [$>=1$ (S)], [L,L], [$k^n$], [$k^(underline(n))$], [$k! S(n,k)$], [L,U], [$sum_(j<=k) S(n,j)$], [$[n<=k]$], [$S(n,k)$], [U,L], [$binom(n+k-1, n)$], [$binom(k, n)$], [$binom(n-1, k-1)$], [U,U], [$p_(<=k)(n)$], [$[n<=k]$], [$p_k(n)$])
+$p_k (n)$: partitions of $n$ into $k$ parts
+$p_k (n) = p_k (n-k) + p_(k-1)(n-1)$
+
+=== INCLUSION-EXCLUSION & INVERSION ===
+$abs(union.big A_i) = sum_(T != emptyset) (-1)^(abs(T)-1) abs(inter.big_(i in T) A_i)$
+Binomial inversion:
+$a_n = sum_(k=0)^n binom(n, k) b_k <=> b_n = sum_(k=0)^n (-1)^(n-k) binom(n, k) a_k$
+Upper binomial inversion:
+$a_k = sum_(n>=k) binom(n, k) b_n <=> b_k = sum_(n>=k) (-1)^(n-k) binom(n, k) a_n$
+Min-Max I-E:
+$max(S) = sum_(T != emptyset) (-1)^(abs(T)-1) min(T)$
+$EE[max(S)] = sum_(T != emptyset) (-1)^(abs(T)-1) EE[min(T)]$ (swap $min <-> max$)
+
+=== CATALAN, BALLOT & DERANGEMENTS ===
+$C_n = 1/(n+1) binom(2n, n) = binom(2n, n) - binom(2n, n-1)$
+$C_(n+1) = sum_(i=0)^n C_i C_(n-i)$
+Counts: Dyck words, valid parens, bin trees,
+  triangulations of $(n+2)$-gon, stack-sortable
+Ballot ($p >= q$, never $< 0$): $(p+1-q)/(p+1) binom(p+q, q)$
+Reflection: paths $(0,0) -> (a,b)$ never below $y=x$
+  (or touching $y=x-1$): reflect across $y=x-1$
+$k$-fold Catalan: $k/(n+k) binom(2n+k-1, n)$
+Narayana: $N(n,k) = 1/n binom(n, k) binom(n, k-1)$ (peaks)
+Derangements $D_n$:
+$D_n = (n-1)(D_(n-1) + D_(n-2)) = n D_(n-1) + (-1)^n$
+$D_n = n! sum_(k=0)^n (-1)^k / k!$
+
+=== STIRLING, BELL & PARTITIONS ===
+Stirling 1st $abs(s(n,k))$ (perms w/ $k$ cycles):
+$abs(s(n,k)) = abs(s(n-1,k-1)) + (n-1)abs(s(n-1,k))$
+$x^(underline(n)) = sum s(n,k) x^k$ (signed), $x^(overline(n)) = sum abs(s(n,k)) x^k$
+Stirling 2nd $S(n,k)$ ($n$ labeled $->$ $k$ unlabeled):
+$S(n,k) = S(n-1,k-1) + k S(n-1,k)$
+$k! S(n,k) = sum_(j=0)^k (-1)^(k-j) binom(k, j) j^n$
+$x^n = sum_(k=0)^n S(n,k) x^(underline(k))$
+Bell: $B_n = sum_(k=0)^n S(n,k) = sum binom(n-1, k) B_k$
+Touchard ($p$ prime): $B_(n+p) equiv B_n + B_(n+1) (mod p)$
+Partition $p(n)$: Euler pentagonal theorem
+$p(n) = sum_(k>=1) (-1)^(k-1) (p(n-g_k) + p(n-g_(-k)))$
+where $g_k = (k(3k-1))/2$, $g_(-k) = (k(3k+1))/2$
+
+=== SYMMETRY, TREES & PATHS ===
+Burnside: $abs(X \/ G) = 1/abs(G) sum_(g in G) abs("Fix"(g))$
+Necklaces: $1/n sum_(d divides n) phi(n/d) k^d$
+Bracelets: $1/2 "Neck"(n,k) + cases(1/2 k^((n+1)/2) &"if" n "odd", 1/4 (k^(n/2) + k^(n/2+1)) &"if" n "even")$
+Cayley: labeled trees on $n$ vtx $= n^(n-2)$
+Prufer seq: len $n-2$; $deg(v) = "count"(v) + 1$
+Fixed degs: $(n-2)! / product (d_i - 1)!$
+$k$ comps sizes $s_i$: $n^(k-2) product s_i$
+Kirchhoff: spanning trees $=$ any cofactor of $L$
+$L = D - A$ (undir); $L_"in" = D_"in" - A^T$ (root $r$)
+BEST (Eulerian circuits in dir graph):
+$"ec"(G) = T_"root" product_v ("outdeg"(v) - 1)!$
+LGV lemma: $det("paths"(a_i -> b_j)) =$ signed sum
+  over vertex-disjoint path tuples $a_i -> b_(pi(i))$
+Hook length: SYT of shape $lambda = n! / product h_(i j)$
+
+=== PROBABILITY, EV & LINEAR ALGEBRA ===
+Linearity: $EE[sum X_i] = sum EE[X_i]$ (always!)
+Tail sum ($X >= 0$ int): $EE[X] = sum_(k>=1) PP(X >= k)$
+Indicator: $EE[X] = sum PP("event"_i)$
+$"Var"(X) = EE[X^2] - EE[X]^2$; $EE[X Y] = EE[X] EE[Y]$ (indep)
+Geom($p$): $EE = 1/p$, $"Var" = (1-p)/p^2$ (to 1st hit)
+Binom($n,p$): $EE = n p$, $"Var" = n p (1-p)$
+Poisson($lambda$): $PP(k) = (e^(-lambda) lambda^k) / k!$, $EE = "Var" = lambda$
+Coupon($n$): $EE = n H_n$, $"Var" approx (pi^2 / 6) n^2$
+Gambler's ruin (fair, $0..N$, start $i$): $PP(N) = i/N$
+Biased ($p != q$): $PP(N) = (1 - (q/p)^i) / (1 - (q/p)^N)$
+Markov: $PP(X >= a) <= EE[X] / a$
+Bayes: $PP(A bar.v B) = (PP(B bar.v A) PP(A)) / PP(B)$
+Matrix Det: $det(A + u v^T) = det(A)(1 + v^T A^(-1) u)$
+Vandermonde: $det(x_i^j) = product_(i < j) (x_j - x_i)$
+Cayley-Hamilton: $p(A) = 0$ for $p(x) = det(x I - A)$
+XOR basis rank $r$ ($n$ elems):
+$2^r$ distinct XORs, each hit $2^(n-r)$ times

@@ -1,0 +1,75 @@
+=== MAX-FLOW / MIN-CUT MODELS ===
+Max-Flow = Min s-t Cut (Ford-Fulkerson / Dinic)
+Cut edge (u,v) cap c: pay c if u in S, v in T.
+Vertex cap c(v): split v -> v_in --c--> v_out
+  in-edges to v_in, out-edges from v_out.
+Edge-disjoint paths s->t: unit cap 1 per edge.
+Vtx-disjoint paths: split v (cap 1) + unit edge.
+
+Project Selection (Max Weight Closure):
+  Pick subset U closed under u->v (if u then v).
+  Each v has weight w[v] (pos or neg):
+  w[v] > 0: S -> v cap w[v], ans += w[v]
+  w[v] < 0: v -> T cap -w[v]
+  dep u->v: u -> v cap INF
+  Max profit = sum(w[v] > 0) - min_cut(S, T)
+  Chosen items = nodes reachable from S in resid
+
+Binary Min-Cut (0/1 vars, x_i in {S, T}):
+  Unary cost c0(i) if S, c1(i) if T:
+    add S->i cap c1(i), i->T cap c0(i)
+  Pairwise penalty P (if i in S, j in T):
+    add i -> j cap P
+  Bipartite flip trick (if penalty for i==j):
+    flip T/S convention on right side!
+
+=== LOWER BOUNDS & CIRCULATIONS ===
+Edge u->v with flow in [lo, hi] (lo <= hi):
+  bal[u]-=lo, bal[v]+=lo, edge u->v cap hi-lo
+  Super-source SS, super-sink TT:
+  if bal[v] > 0: SS->v cap bal[v], need+=bal[v]
+  if bal[v] < 0: v -> TT cap -bal[v]
+Feasible circulation: max_flow(SS, TT) == need
+Feasible s-t max flow:
+  Add t -> s cap INF; check feasible(SS, TT).
+  Zero t->s & s->t resid, ans = base + mf(s, t)
+Feasible s-t min flow:
+  Same, then ans = base - mf(t, s)
+Neg-cost edges in MCMF (DAG or no neg cycle):
+  Use SPFA once for potentials, or push lo/sat
+  neg edges by reversing (u->v cost -c, cap f).
+
+=== MATCHING & DAG REDUCTIONS ===
+Konig (bipartite max match M):
+  Min Vertex Cover = M; Max Indep Set = V - M
+  Min Edge Cover (no isolated vtx) = V - M
+  Reconstruct MVC from Dinic resid from S (L):
+    L_unvis U R_vis (run DFS on resid from S!)
+Hall's Theorem: X-sat match iff |N(A)| >= |A|
+  MaxMatch = |X| - max_A(|A| - |N(A)|)
+DAG Min Path Cover (V vertices):
+  Split v -> (v_out in L, v_in in R).
+  Edge u->v => edge u_out -> v_in.
+  Vertex-disjoint paths = V - MaxMatch.
+  Non-disjoint (chains): take trans closure 1st!
+Dilworth: min chain cover = max antichain.
+Mirsky: min antichain cover = max chain.
+
+=== MCMF, GOMORY-HU & COMPLEXITY ===
+Convex edge cost f(x) (f'' >= 0) on u->v:
+  Split into unit edges, cost f(k) - f(k-1)
+Vtx reward/cost: split v -> v_in --cost--> v_out
+Difference constraints x_v - x_u <= w:
+  Add edge u -> v weight w; shortest paths!
+  Neg cycle => infeasible.
+2-SAT (x, !x):
+  (A v B) => !A -> B, !B -> A
+  (A = B) => A<->B; (A != B) => A<->!B
+  At most 1 true in {x_1..x_k}: prefix vars p_i
+    x_i->p_i, p_i->p_{i+1}, x_i->!p_{i-1} (O(k))
+Gomory-Hu tree: N-1 max-flows give all-pairs
+  min-cuts (min edge on tree path u-v).
+Dinic bounds:
+  General: O(V^2 E)
+  Unit capacities: O(min(V^(2/3), E^(1/2)) * E)
+  Bipartite matching: O(E * sqrt(V))

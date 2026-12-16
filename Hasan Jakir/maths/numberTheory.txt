@@ -1,0 +1,92 @@
+=== GCD, BEZOUT & DIOPHANTINE ===
+$gcd(a,b) lcm(a,b) = abs(a b)$
+Bezout: $a x + b y = c$ solvable iff $g divides c$,
+  where $g = gcd(a,b)$.
+All sols from $(x_0, y_0)$:
+  $x = x_0 + k (b/g)$, $y = y_0 - k (a/g)$
+Frobenius: $gcd(a,b)=1$:
+  max unmakable $= a b - a - b$
+  count unmakable $= ((a-1)(b-1))/2$
+  sum unmakable $= ((a-1)(b-1)(2a b-a-b-1))/12$
+
+=== MULTIPLICATIVE FUNCTIONS ===
+$n = product p_i^(a_i)$:
+$d(n) = tau(n) = product (a_i + 1)$
+$sigma_k(p^a) = (p^(k(a+1)) - 1) / (p^k - 1)$
+$sigma_1(p^a) = (p^(a+1) - 1) / (p - 1)$
+$phi(n) = n product_(p divides n) (1 - 1/p)$
+$sum_(d divides n) phi(d) = n$
+$sum_(k<=n, gcd(k,n)=1) k = (n phi(n))/2$ ($n>1$)
+$phi(a b) = (phi(a) phi(b) g) / phi(g)$, $g = gcd(a,b)$
+
+=== MODULAR ARITHMETIC & CRT ===
+Fermat: $p$ prime, $p divides.not a => a^(p-1) equiv 1 (mod p)$
+Euler: $gcd(a,m)=1 => a^(phi(m)) equiv 1 (mod m)$
+Ext Euler: (any $a, m$)
+  $b >= phi(m) => a^b equiv a^(b mod phi(m) + phi(m))$
+  $(mod m)$; if $b < phi(m)$ compute $a^b$ directly
+Wilson: $(p-1)! equiv -1 (mod p)$ iff $p$ is prime
+CRT: $x equiv a (m)$, $x equiv b (n)$ solvable iff $g divides (a-b)$,
+  $g = gcd(m,n)$; unique $mod lcm(m,n)$
+Floor sum: $sum floor((a i + b)/m)$ in $O(log m)$
+
+=== ORDERS & PRIMITIVE ROOTS ===
+$ord_m(a) divides phi(m)$; $ord_m(a^k) = d / gcd(d,k)$
+Primitive root exists iff $m in$:
+  ${1, 2, 4, p^k, 2 p^k}$ for odd prime $p$
+Count of primitive roots $= phi(phi(m))$
+If $g$ is prim root $mod p$:
+  $x^k equiv a (mod p)$ solvable iff
+  $a^((p-1)/g_0) equiv 1 (mod p)$, $g_0 = gcd(k, p-1)$
+  (and $g_0$ solutions when $a != 0$)
+
+=== QUADRATIC RESIDUES & SQUARES ===
+Legendre: $(a/p) equiv a^((p-1)/2) (mod p) in {0,1,-1}$
+$(-1/p) = (-1)^((p-1)/2)$ ($1$ iff $p equiv 1 (mod 4)$)
+$(2/p) = (-1)^((p^2-1)/8)$ ($1$ iff $p equiv plus.minus 1 (mod 8)$)
+Quad Reciprocity: (odd primes $p != q$)
+  $(p/q)(q/p) = (-1)^(((p-1)/2) ((q-1)/2))$
+Hensel lifting: ($f(r) equiv 0 (mod p^k)$)
+  $f'(r) equiv.not 0 (mod p)$: unique lift $mod p^(k+1)$
+2-sq: $n=x^2+y^2$ iff all $p equiv 3(4)$ have even exp
+  count (signed, ordered) $= 4(d_1(n) - d_3(n))$
+3-sq: $n=x^2+y^2+z^2$ iff $n != 4^a (8b+7)$
+Lagrange 4-sq: every $n >= 0$ is sum of 4 squares
+
+=== P-ADIC VALUATION, LUCAS & LTE ===
+Legendre: $v_p(n!) = sum_(k>=1) floor(n / p^k)$
+  $= (n - s_p(n)) / (p - 1)$
+Kummer: $v_p(binom(n, k)) =$ carries of $k+(n-k)$ base $p$
+Lucas ($p$ prime):
+  $binom(n, k) mod p = product binom(n_i, k_i) mod p$ (base $p$)
+  $binom(n, k)$ odd iff $(n \& k) == k$
+LTE: (odd prime $p divides x-y$, $p divides.not x$, $p divides.not y$)
+  $v_p(x^n - y^n) = v_p(x-y) + v_p(n)$
+LTE ($p=2$): ($2 divides x-y$, $x,y$ odd)
+  if $4 divides x-y$: $v_2(x^n-y^n) = v_2(x-y) + v_2(n)$
+  if $n$ even: $v_2(x^n-y^n) = v_2(x+y)+v_2(x-y)$
+    $+ v_2(n) - 1$
+LTE odd sum: (odd $n$, $p divides x+y$, $p divides.not x,y$)
+  $v_p(x^n + y^n) = v_p(x+y) + v_p(n)$
+
+=== MOBIUS INVERSION & DIRICHLET ===
+$sum_(d divides n) mu(d) = [n=1]$; $mu(p^k)=0$ if $k>=2$
+Divisor Mobius:
+  $f(n) = sum_(d divides n) g(d) <=> g = sum mu(n/d) f(d)$
+Multiple Mobius:
+  $f(n) = sum_(n divides d) g(d) <=> g = sum mu(d/n) f(d)$
+GCD trick: $[gcd(i,j)=1] = sum_(d divides i, d divides j) mu(d)$
+Floor blocks: $floor(n/i)$ has $<= 2 sqrt(n)$ values
+  next $r$ for $q = floor(n/l)$: $r = floor(n/q)$
+Dirichlet conv: $(f * g)(n) = sum_(d divides n) f(d) g(n/d)$
+Identities: ($1=[n=1]$, $u=1$, $"id"(n)=n$)
+  $mu * u = 1$; $phi * u = "id"$
+  $"id" * mu = phi$; $u * u = tau$
+  $"id" * u = sigma$; $phi * tau = sigma$
+Du's sieve: ($f * g = h$, $B approx n^(2/3)$)
+  $g(1) S_f(n) = S_h(n) - sum_(d>=2) g(d) S_f(floor(n/d))$
+
+=== PELL'S EQUATION ===
+$x^2 - D y^2 = 1$ ($D>0$ nonsq): min sol $(x_1, y_1)$
+  from continued frac of $sqrt(D)$; all sols:
+  $x_k + y_k sqrt(D) = (x_1 + y_1 sqrt(D))^k$

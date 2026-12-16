@@ -1,0 +1,177 @@
+# Setup & General
+contest/setup.txt
+contest/stress.sh
+contest/troubleshoot.txt
+codes/template.cpp
+codes/FastInput.cpp             template
+codes/OrderStatisticTree.cpp    template
+codes/HashMap.cpp               template
+codes/Random.cpp                template
+codes/Dates.cpp                 template
+
+# Data Structures
+codes/UnionFind.cpp             template
+codes/UnionFindRollback.cpp     template
+codes/RMQ.cpp                   template
+codes/FenwickTree.cpp           template
+codes/FenwickTreeRange.cpp      template
+codes/FenwickTree2d.cpp         template
+codes/SegmentTree.cpp           template
+codes/LazySegmentTree.cpp       template
+codes/persistentSegmentTree.cpp template
+codes/segmentTree2d.cpp         template
+codes/IntervalContainer.cpp     template
+codes/Treap.cpp                 template
+codes/Lichao.cpp                template
+codes/LineContainer.cpp         template
+codes/MoQueriesKACTL.cpp        template
+codes/SubMatrix.cpp             template
+
+# Trees
+codes/BinaryLifting.cpp         template
+codes/LCA.cpp                   template, RMQ
+codes/CompressTree.cpp          template, LCA
+codes/HLD.cpp                   template, SegmentTree
+codes/CentroidDecomp.cpp        template
+codes/DSUonTree.cpp             template
+codes/TreeBinarize.cpp          template
+codes/LinkCutTree.cpp           template
+
+# Graphs
+codes/BellmanFord.cpp           template
+codes/FloydWarshall.cpp         template
+codes/Johnson.cpp               template
+codes/TopoSort.cpp              template
+codes/BiconnectedComponents.cpp template
+codes/BlockCutTree.cpp          template
+codes/SCC.cpp                   template
+codes/2sat.cpp                  template
+codes/EulerWalk.cpp             template
+codes/DirectedMST.cpp           template
+codes/ManhattanMST.cpp          template, UnionFind
+
+# Flows & Matching
+codes/Dinic.cpp                 template
+codes/MinCut.cpp                template, Dinic
+codes/PushRelabel.cpp           template
+codes/MinCostMaxFlow.cpp        template
+codes/HopcroftKarp.cpp          template
+codes/DFSMatching.cpp           template
+codes/MinimumVertexCover.cpp    template, DFSMatching
+codes/WeightedMatching.cpp      template
+codes/GeneralMatching.cpp       template
+codes/GomoryHu.cpp              template, PushRelabel
+codes/GlobalMinCut.cpp          template
+
+# Number Theory & Combinatorics
+codes/ModularArithmetic.cpp     template, euclid
+codes/ModPow.cpp                template
+codes/ModInverse.cpp            template
+codes/ModMulLL.cpp              template
+codes/euclid.cpp                template
+codes/CRT.cpp                   template, euclid
+codes/Eratosthenes.cpp          template
+codes/FastEratosthenes.cpp      template
+codes/LinearSieve.cpp           template
+codes/phiFunction.cpp           template
+codes/MillerRabin.cpp           template, ModMulLL
+codes/Factor.cpp                template, MillerRabin
+codes/ModLog.cpp                template
+codes/ModSqrt.cpp               template, ModPow
+codes/ModSum.cpp                template
+codes/BigInt.cpp                template, FastFourierTransform
+codes/Fraction.cpp              template, BigInt
+codes/ContinuedFractions.cpp    template
+codes/FracBinarySearch.cpp      template
+codes/multinomial.cpp           template
+codes/IntPerm.cpp               template
+codes/GrayCode.cpp              template
+
+# Linear Algebra & Polynomials
+codes/Matrix.cpp                template
+codes/Determinant.cpp           template
+codes/IntDeterminant.cpp        template
+codes/SolveLinear.cpp           template
+codes/SolveLinear2.cpp          template, SolveLinear
+codes/SolveLinearBinary.cpp     template
+codes/MatrixInverse.cpp         template
+codes/MatrixInverse-mod.cpp     template, ModPow
+codes/XorBasis.cpp              template
+codes/BerlekampMassey.cpp       template, ModPow
+codes/LinearRecurrence.cpp      template, BerlekampMassey
+codes/FastFourierTransform.cpp  template
+codes/FastFourierTransformMod.cpp template, FastFourierTransform
+codes/NTT.cpp template, ModPow
+codes/FastSubsetTransform.cpp   template
+codes/FastSubsetConvolution.cpp template, FastSubsetTransform
+codes/GCDconvolution.cpp        template
+codes/LCMconvolution.cpp        template
+codes/PolyInterpolate.cpp       template
+codes/PolyRoots.cpp             template
+codes/Polynomial.cpp            template
+
+# Dynamic Programming & Search
+codes/LIS.cpp                   template
+codes/DivideAndConquerDP.cpp    template
+codes/KnuthDP.cpp               template
+codes/FastKnapsack.cpp          template
+codes/IntervalCover.cpp         template
+codes/ConstantIntervals.cpp     template
+codes/TernarySearch.cpp         template
+codes/GoldenSectionSearch.cpp   template
+
+# Strings
+codes/KMP.cpp                   template
+codes/Zfunc.cpp                 template
+codes/Hashing.cpp               template
+codes/HashingDynamic.cpp        template
+codes/Manacher.cpp              template
+codes/MinRotation.cpp           template
+codes/AhoCorasick.cpp           template
+codes/SuffixArray.cpp           template
+codes/suffixAutomaton.cpp       template
+codes/PalindromicTree.cpp       template
+codes/SuffixTree.cpp            template
+
+# Geometry (2D)
+codes/Point.cpp                 template
+codes/OnSegment.cpp             template, Point
+codes/SegmentDistance.cpp       template, Point
+codes/SegmentIntersection.cpp   template, Point, OnSegment
+codes/sideOf.cpp                template, Point
+codes/lineDistance.cpp          template, Point
+codes/lineIntersection.cpp      template, Point
+codes/LineProjectionReflection.cpp template, Point
+codes/Angle.cpp                 template, Point
+codes/ConvexHull.cpp            template, Point
+codes/HullDiameter.cpp          template, Point
+codes/PointInsideHull.cpp       template, Point, sideOf, OnSegment
+codes/LineHullIntersection.cpp  template, Point
+codes/minkowskiSum.cpp          template, Point, ConvexHull
+codes/hplane-cpalg.cpp          template
+codes/PolygonArea.cpp           template, Point
+codes/PolygonCenter.cpp         template, Point
+codes/PolygonCut.cpp            template, Point, lineIntersection
+codes/PolygonUnion.cpp          template, Point, sideOf
+codes/InsidePolygon.cpp         template, Point, OnSegment, SegmentDistance
+codes/CircleIntersection.cpp    template, Point
+codes/CircleLine.cpp            template, Point
+codes/CircleTangents.cpp        template, Point
+codes/CirclePolygonIntersect.cpp template, Point
+codes/circumcircle.cpp          template, Point
+codes/MinEnclosingCircle.cpp template, Point, circumcircle
+codes/ClosestPair.cpp           template, Point
+codes/DelaunayTriangulation.cpp template, Point
+
+# Maths & Formulas
+maths/constants.txt
+maths/OEISTables.txt
+maths/numberTheory.txt
+maths/combinatorics.txt
+maths/geo2D3D.txt
+maths/calculusSeries.txt
+
+# Documents & Playbooks
+documents/flowGraphReductions.txt
+documents/gameTheory.txt
+documents/CPFacts.txt

@@ -1,0 +1,78 @@
+=== GRAPHS & TREES ===
+Handshaking: sum deg = 2|E|; #odd deg is even
+Euler circuit: conn + all deg even (dir: in=out)
+Euler trail: conn + 0 or 2 odd (dir: in-out=+-1)
+Tree diam: farthest from any u is diam endpoint
+  center = mid of diam (1 or 2); min max-dist
+Centroid: all subtrees <= n/2 (1 or 2 adj)
+  minimizes sum of dists to all nodes
+Erdos-Gallai (d1>=..>=dn valid): sum even and
+  sum_{i<=k} d_i <= k(k-1)+sum_{i>k} min(d_i,k)
+Tutte-Berge: 2*MaxM = min_U(V + |U| - odd(G-U))
+Chordal/interval: greedy on PEO; MaxClique = X
+MST: max edge on cycle not in; min on cut in
+  min bottleneck spanning tree == MST
+Turan: K_{r+1}-free edges <= (1 - 1/r) * n^2 / 2
+Mantel (triangle-free): max edges = floor(n^2/4)
+Bipartite <=> no odd cycles (check 2-color)
+2-edge-conn <=> no bridges; 2-vtx-conn <=> no AP
+Bridge tree: contract 2-ECCs -> tree!
+Block-cut tree: APs <-> BCCs -> bipartite tree!
+
+=== STRINGS ===
+Fine-Wilf: periods p,q & p+q-gcd(p,q)<=n => gcd
+KMP period: len p = n - pi[n-1]; exact if p | n
+Distinct palindromes in str len n: <= n
+Lyndon (Duval): unique non-inc s = w1 w2 ... wk
+SAM (n>=2): <= 2n-1 states, <= 3n-4 transitions
+  distinct substrs = sum(len[u] - len[link[u]])
+Suffix Array + LCP:
+  distinct substrs = n(n+1)/2 - sum(lcp[i])
+Z-algo: z[i] = LCP(s, s[i..]) in O(n)
+Manacher: max pal radius at every center in O(n)
+Fib string |F_n| ~ phi^n: worst-case period!
+
+=== DP OPTIMIZATIONS ===
+Knuth: opt[l][r-1] <= opt[l][r] <= opt[l+1][r]
+  if QI: c(a,c)+c(b,d) <= c(a,d)+c(b,c) & mono
+  Reduces O(N^3) -> O(N^2)!
+D&C DP: opt[i][j] <= opt[i][j+1] if QI holds
+  Reduces O(K N^2) -> O(K N log N)!
+Aliens / WQS Binary Search:
+  f(k) convex/concave in #items k -> bin search
+  slope penalty lam; track min/max k on ties!
+CHT: dp[i] = min(m_j * x_i + b_j)
+  Monotonic slopes + queries -> O(N) deque
+  Arbitrary -> Li Chao tree O(N log X)
+Slope Trick: maintain piecewise-linear convex fn
+  via priority_queue of slope-change breakpoints
+SOS DP (O(N 2^N)): sum over sub/supermasks
+Submasks of all masks in n bits: O(3^n) total:
+  for(int s=m; s; s=(s-1)&m)
+Partition sum a_i = N: <= sqrt(2N) distinct vals
+Small-to-large (DSU on tree): O(N log N) merges!
+
+=== BITWISE & ANTI-HACK TRICKS ===
+a + b = (a ^ b) + 2*(a & b) = (a | b) + (a & b)
+a ^ b <= a + b; (a & b) + (a | b) = a + b
+Gray code: g(n) = n ^ (n >> 1)
+Gosper next popcount:
+  c = x & -x; r = x + c; ((r ^ x) >> 2)/c | r
+Submasks / supermasks iteration:
+  for(int s=m; ; s=(s-1)&m){ ... if(!s)break; }
+XOR basis: greedy insert MSB->LSB; rank <= bits
+Randomization / Anti-hack:
+  splitmix64 + steady_clock for gp_hash_table
+  shuffle(all(a), rng) before quicksort/treap!
+Double-hashing / mod 2^61-1 avoids birthday
+  paradox collisions up to > 10^6 strings!
+
+=== DATA STRUCTURES & BOUNDS ===
+Coordinate compress: sort + unique + lower_bound
+Offline 2D queries: sweep x + Fenwick on y
+Mo's algo: block B = N / sqrt(Q), Hilbert order
+Li Chao tree: dynamic lines, no mono slopes
+Treap / Rope: implicit array split/merge/rev
+Sparse Table: O(N log N) build, O(1) idemp query
+Fenwick (BIT): O(log N) prefix sum, lower_bound!
+Sqrt decomp: block B ~ sqrt(N), rebuild / lazy

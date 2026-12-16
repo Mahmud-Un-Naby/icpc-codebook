@@ -1,0 +1,49 @@
+=== G++ FLAGS ===
+Release (judge-like):
+$ g++ -std=c++20 -O2 -Wall -Wextra -Wshadow
+  -Wconversion a.cpp -o a
+Debug + Sanitizers (catch UB, OOB, overflow):
+$ g++ -std=c++20 -g -O1 -fsanitize=address,
+  undefined -fno-omit-frame-pointer a.cpp -o a
+  (Note: ASan + -D_GLIBCXX_DEBUG finds OOB vec)
+Extra strict STL debug:
+  -D_GLIBCXX_DEBUG -D_GLIBCXX_DEBUG_PEDANTIC
+  (Warning: slows code 5-10x, breaks nothing)
+Stack size (Linux):
+$ ulimit -s unlimited
+Static stack flag (Windows/MinGW):
+  -Wl,--stack,268435456
+
+=== GCC PRAGMAS & BUILTINS ===
+Pragmas (only if TLE on tight constant):
+  #pragma GCC optimize("O3,unroll-loops")
+  #pragma GCC target("avx2,bmi,bmi2,popcnt")
+! Test on judge first; target may SIGILL old CPU
+
+Bit builtins (64-bit use ll suffix!):
+  __builtin_popcountll(x)   set bits
+  __builtin_clzll(x)        lead zeros (x>0!)
+  __builtin_ctzll(x)        trail zeros (x>0!)
+  __lg(x)                   floor(log2(x)) (x>0)
+C++20 <bit>:
+  popcount(u), countl_zero(u), countr_zero(u)
+  bit_width(u), has_single_bit(u), bit_ceil(u)
+! Always cast to unsigned (uint64_t) for <bit>!
+
+=== TIMING, DIFF & GDB ===
+Time & peak RSS memory:
+$ /usr/bin/time -v ./a < in > out
+Timeout kill:
+$ timeout -v 2s ./a < in > out
+Compare outputs ignoring trailing spaces/NL:
+$ diff -Z -B o1 o2
+Interactive pipe test (FIFO):
+$ mkfifo p && ./a < p | python3 judge.py > p
+
+GDB quick commands:
+$ gdb ./a
+  run < in          start with input file
+  bt                backtrace on crash/SIGSEGV
+  frame N           switch stack frame
+  p var             print variable / vector
+  b file.cpp:42     breakpoint at line 42
