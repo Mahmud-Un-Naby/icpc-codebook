@@ -9,8 +9,43 @@
 - [x] Match accepted CSES solutions to topics. Keep original submissions in the Git-ignored `cses/` folder.
 - [x] Prepare C++ drafts and two formula sheets.
 - [x] Compile with GNU C++17 and run [local checks](tests/check.sh).
+- [x] Compare the current templates with the original solutions and record concrete improvements.
 - [ ] Compare alternatives in team practice and mark the entries below.
 - [ ] Check regional reference rules, then format and proofread the PDF.
+
+## Implementation review
+
+### Changes worth making before print
+
+These proposed changes keep the public queries and indexing familiar. They are pending team review.
+
+| Priority | Template | Recommended change | Why |
+| --- | --- | --- | --- |
+| 1 | [Recursive range sum](SegTreeRecursive.cpp) | Copy the array into `values` starting at `size - 1`. Pull sums from `size - 2` down to the root at index 0. | Build in O(n) instead of calling `update` n times in O(n log n). The recursive queries and updates stay identical. |
+| 2 | [Centroid decomposition](Centroid-Decomposition.cpp) | In `count_paths`, return 0 for `k >= n`. After `fill_size`, skip components with `sz[root] <= k`. Then allocate `cnt(k + 1)`. | A path of k edges needs at least k + 1 vertices. The depth DFS already stops at k, so the smaller table covers every lookup. Keep the two loops that count before inserting. |
+| 3 | [Distance rerooting](Reroot.cpp) | Add each non-root subtree size to `total_distance[0]` as `fill_subtree_size` returns. Drop `fill_dist_for_root`. | Every edge contributes once per vertex below it. This removes one full DFS and keeps the same reroot formula. |
+| 4 | [Smallest prime factors](Sieve.cpp) | Finish initializing prime entries inside `fill_spf()`. Let `mobius()` compute only Möbius and totient values. | Currently `spf[1009]` stays zero until `mobius()` runs. Copying just the sieve and `factor_small(1009)` would divide by zero. The documented two-call sequence works. |
+
+In local tests, the first three alternatives reproduced the current segment tree contents for 150 arrays, all distance sums on 150 random trees, and the path counts for 11,625 combinations of trees and distances.
+
+### Changes that depend on contest limits
+
+- **Deep chains.** With GCC 13.3, `-O2 -std=gnu++17` and an 8 MiB stack, [HLD](HLD.cpp) and [low-link DFS](LowLink.cpp) crashed on a 100,000-vertex path. Both binary lifting builds ([Counting Paths](BinaryLift.cpp) and [Distance Queries](Binary_Lift.cpp)) and [Dinic](Dinic.cpp) crashed at 200,000. The same inputs passed with 64 MiB. If stack space is tight, use an explicit traversal order for tree preprocessing and explicit DFS frames for low-link and deep flow paths. The contest stack limit remains unverified.
+- **Large dictionaries.** For the [trie](Trie.cpp), 26 integer child indices plus two counters took 112 bytes per node here, compared with 216 bytes for pointers and counters. That saves about 99 MiB per million nodes before container overhead. Prefer indices under memory pressure.
+
+Keep both binary lifting layouts for practice. At 200,000 vertices, `up[k][v]` uses 18 inner vectors versus 200,000 for `up[v][k]`. That favors the first for allocation count. The second keeps a vertex's ancestors together. Keep the [suffix array](SuffixArray.cpp) rank levels when constant-time equal-length comparisons matter.
+
+### Improvements already in the codebook
+
+Keep these edits when copying from older submissions. Some examples use inputs outside the original tasks’ constraints to show why the changes matter for reuse.
+
+| Template | What the original did | What to retain |
+| --- | --- | --- |
+| [Preli point chmax](SegTreeChmax.cpp) | On two zeros, updating index 0 to 5 also changed index 1 to 5. | Descend into just the child containing the index. |
+| [Lazy segment tree](SegTreeLazy.cpp) | Starting from two zeros, setting the first element to 7 and then both to 0 left a point query returning 7. | Use `has_set` so zero is a valid pending assignment. |
+| [Miller–Rabin](MillerRabin.cpp) | The five-base version classified `2152302898747 = 6763 × 10627 × 29947` as prime. | Keep the 64-bit witness set and widened modular multiplication. |
+| [Convex hull](Geometry.cpp) | Three distinct collinear points produced four outputs because the middle point appeared twice. | Deduplicate and handle an all-collinear set once. |
+| [Divide-and-conquer DP](DivideConquerDP.cpp) | Subarray Squares stored all interval costs in an O(n²) table. | Compute squared interval sums from O(n) prefix storage in O(1) per cost. |
 
 ## Decisions for practice
 
