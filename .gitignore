@@ -1,0 +1,8 @@
+# Local copies of submissions for selecting codebook snippets
+/cses/
+
+# Editor test cases and local builds
+.cph/
+*.out
+*.o
+/build/

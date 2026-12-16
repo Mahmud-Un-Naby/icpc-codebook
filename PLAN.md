@@ -1,35 +1,34 @@
 # ICPC Dhaka Regional codebook
 
-**Current stage — review the topic list and preferred templates.** The proposed core has 27 code entries and two formula sheets. All additions are optional. No implementation or PDF work has started in this planning pass.
+**Scope confirmed.** We will prepare and test the C++ code first, then format the PDF. The list includes the original topics, all six additions, and the extra topics previously listed for spare space. Decide how much fits in print after team practice.
 
-## Decisions for our first review
+## Template choices
 
-| Decision | Proposal | Team choice |
-| --- | --- | --- |
-| Scope | Keep the full core and add A–F below | Open |
-| Familiar templates | Preserve the names, indexing, function signatures and control flow you use in contests | List the topics to preserve |
-| Segment tree | Use the iterative version already shared by HLD and SegTree | Iterative or recursive? |
-| Remaining topics | Use short, readable C++ with a small usage example | Open |
-
-For a preferred CSES submission, save the source as a `.cpp` file under `cses/` in this repository. Only include code you want to share publicly.
+- **Use the team's CSES submissions first.** Keep familiar names, indices, function signatures and control flow. Record the source problem for each adapted snippet. For topics without a submission, use a short, readable implementation.
+- **Keep both segment trees.** The iterative template assigns a point. The recursive template takes the maximum of the old and new values. Keep lazy propagation as a separate entry.
+- **Keep raw submissions local.** The Git-ignored `cses/` folder is for comparing source files. Share only the selected codebook templates.
 
 ## Progress
 
-- [x] Inspect the codebook folder and look for reusable snippets in the workspace.
-- [ ] Agree on the core, extras and preferred source for each familiar topic.
-- [ ] Write or adapt the code and prepare the formula sheets.
+- [x] Inspect existing files and create the shared GitHub repository.
+- [x] Confirm the list, template preferences and both segment tree versions.
+- [ ] Match CSES submissions to topics and identify missing templates.
+- [ ] Write or adapt the code and prepare both formula sheets.
 - [ ] Test the entries and try using them in a team practice session.
-- [ ] Check the regional rules for reference materials, then lay out and proofread the PDF.
+- [ ] Check regional reference rules, then lay out and proofread the PDF.
 
-## Proposed contents
+## Contents
 
-Links open files in this repository. Paths starting with `../` refer to local candidates outside the repository. Add **Keep** to a topic to preserve your version, or **CSES** if you plan to supply another source. Check an entry once it is ready and tested.
+Check an entry after testing it. Links open files in this repository. Paths starting with `../` refer to local candidates.
 
 ### 1. Data structures and hashing
 
 - [ ] **DSU** — path compression, union by size and component size.
 - [ ] **Sparse table** — static min, max or GCD queries. State when overlapping blocks are valid.
-- [ ] **Segment tree** — [iterative](SegTree.cpp) point assignment and range maximum. The recursive preli version in `../icpc_preli_2026/a.cpp` uses point `chmax` and currently visits both children on every update.
+- [ ] **Fenwick tree** — prefix sums, inversion counting and kth item with nonnegative frequencies.
+- [ ] **Iterative segment tree** — [point assignment and range maximum](SegTree.cpp), also used in HLD.
+- [ ] **Recursive segment tree** — point `chmax` and range maximum. Start from `../icpc_preli_2026/a.cpp` and fix the update so it visits just one branch.
+- [ ] **Lazy segment tree** — range addition, assignment and sum. Document the order of pending operations.
 - [ ] **XOR basis** — insert, test representability, get rank and maximize XOR.
 - [ ] **Custom hash** — SplitMix64 with a seed from `chrono::steady_clock`, fixed for the run.
 
@@ -42,6 +41,9 @@ Links open files in this repository. Paths starting with `../` refer to local ca
 
 ### 3. Graphs, flow and assignment
 
+- [ ] **0–1 BFS** — deque for edge weights 0 and 1.
+- [ ] **Dijkstra** — nonnegative edge weights, stale entries and path recovery.
+- [ ] **Bridges and articulation points** — low-link DFS with edge IDs for parallel edges.
 - [ ] **Kosaraju** — strongly connected components (SCCs) and component numbering order.
 - [ ] **2-SAT** — reuse Kosaraju. Show literal encoding, clauses, forced values and assignment recovery.
 - [ ] **Dinic** — `../Dinic.cpp` includes residual reachability for min-cut. Check capacity types throughout.
@@ -53,6 +55,7 @@ Links open files in this repository. Paths starting with `../` refer to local ca
 - [ ] **KMP** — prefix function and overlapping matches.
 - [ ] **Trie** — insertion, exact word and prefix counts. Confirm the alphabet.
 - [ ] **Aho–Corasick** — failure links, transitions and per-pattern occurrence counts.
+- [ ] **Manacher** — odd and even palindrome radii and substring tests.
 - [ ] **Rolling hash** — double hashing in `../j.cpp` with substring queries by start and length.
 - [ ] **Rabin–Karp** — reuse the rolling hash for pattern search and explain collision handling.
 - [ ] **Suffix array** — doubling in `../SuffixArray.cpp` with ranks, substring comparison and LCP queries. Decide whether to keep all rank levels or use Kasai's LCP array to save space.
@@ -61,17 +64,24 @@ Links open files in this repository. Paths starting with `../` refer to local ca
 
 - [ ] **Matrix chain multiplication** — interval DP, dimension indexing and split reconstruction.
 - [ ] **Divide-and-conquer DP optimization** — recurrence, valid split bounds and the monotone-optimum condition.
+- [ ] **Li Chao tree** — insert lines and query a minimum over an integer domain.
 
 ### 6. Geometry
 
+- [ ] **Geometry helpers** — orientation, segment intersection, polygon area and point-in-polygon tests.
+- [ ] **Fractions** — [stub](Fraction.cpp) and partial type in `../a.cpp`. Normalize exact ratios and compare safely.
 - [ ] **Convex hull** — monotone chain, duplicate points, collinear boundary policy and wide cross products.
 
 ### 7. Modular arithmetic and number theory
 
 - [ ] **Mint** — struct in `../Mint.cpp` and example with the `i64` alias in `../Avoid_Collision.cpp`. Document the prime-modulus and nonzero-divisor assumptions for division.
+- [ ] **Factorials and inverse factorials** — precompute binomial coefficients with Mint for a prime modulus and a bound below the modulus.
+- [ ] **Extended GCD and generalized CRT** — merge possibly non-coprime congruences. Local candidate in `../Two_chandeliers.cpp`.
+- [ ] **Sieve** — smallest prime factors, repeated factorization and Euler's totient.
 - [ ] **Möbius function** — sieve, divisor sums and a coprime-pair counting example.
 - [ ] **Miller–Rabin** — deterministic witness set for 64-bit integers and overflow-safe modular multiplication.
 - [ ] **Pollard's rho** — share the modular arithmetic and primality test. Retry failed splits and collect prime exponents.
+- [ ] **Number theoretic transform (NTT)** — convolution and the maximum transform length for the chosen modulus.
 
 ### 8. Formula sheets
 
@@ -79,19 +89,6 @@ Links open files in this repository. Paths starting with `../` refer to local ca
 - [ ] **Combinatorics** — binomial identities, stars and bars with bounds, inclusion–exclusion, derangements, Catalan numbers, Stirling numbers, Cayley's formula and Burnside's lemma.
 
 Give each formula its assumptions and one short cue for when to use it.
-
-## Suggested additions
-
-| ID | Topic | Why include it? | Decision |
-| --- | --- | --- | --- |
-| A | Fenwick tree | Short prefix sums, inversion counting and kth item by frequency | Open |
-| B | Lazy segment tree | Range add and assignment with the order of pending operations spelled out | Open |
-| C | Bridges and articulation points | One low-link DFS with edge IDs to handle parallel edges | Open |
-| D | Extended GCD and generalized CRT | Merge congruences even for non-coprime moduli. See `../Two_chandeliers.cpp` | Open |
-| E | Sieve with smallest prime factor and totient, plus factorials and inverse factorials | Extend the Möbius sieve and Mint to cover repeated factorization and binomial queries | Open |
-| F | Geometry helpers | Reuse hull orientation for segment intersection, polygon area and point-in-polygon tests | Open |
-
-**If space permits**, consider Manacher, 0–1 BFS and Dijkstra, a Li Chao tree, or NTT. The existing [Fraction file](Fraction.cpp) is a stub. A partial fraction type in `../a.cpp` is available if exact ratios come up in practice.
 
 ## How we will prepare each entry
 
