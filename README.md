@@ -10,7 +10,7 @@ The templates target GNU C++17. Copy the snippet you need into a solution. Most 
 
 - Local includes at the top of an entry show its dependencies. Copy each dependency once when submitting a single file.
 - Indices start at zero. Segment tree ranges are half-open. The sparse table, Fenwick sums and [range XOR basis](XorBasis.md) include both endpoints. Divide-and-conquer DP uses one-based inclusive intervals.
-- The four segment tree files all define `SegTree`. Choose the update and query operations first.
+- The four trees with updates below all define `SegTree`. The static [merge sort tree](MergeSortTree.cpp) defines `MergeSortTree`.
 - Tree and graph templates use recursive DFS in several places. Check stack capacity for path-shaped inputs.
 - Keep raw personal submissions in `cses/` locally. Only the adapted entries belong in the shared codebook.
 
@@ -20,6 +20,17 @@ The templates target GNU C++17. Copy the snippet you need into a solution. Most 
 | [Recursive](SegTreeRecursive.cpp) | Assign a point | Sum |
 | [Recursive chmax](SegTreeChmax.cpp) | Raise a point if larger | Maximum, initially zero |
 | [Lazy](SegTreeLazy.cpp) | Add to or assign a range | Sum |
+| [Merge sort tree](MergeSortTree.cpp) | Static | Count by value or find the kth smallest |
+
+For `MergeSortTree st(a);`, index ranges are half-open and value bounds are inclusive.
+
+```cpp
+st.count_less(l, r, x);         // a[i] < x
+st.count_leq(l, r, x);          // a[i] <= x
+(r - l) - st.count_leq(l, r, x); // a[i] > x
+st.query(l, r, lo, hi);         // lo <= a[i] <= hi
+st.kth(l, r, 1);                // smallest value in a nonempty range
+```
 
 ### Run checks
 

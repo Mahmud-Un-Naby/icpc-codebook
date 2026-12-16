@@ -19,6 +19,7 @@
 #include "../LowLink.cpp"
 #include "../Manacher.cpp"
 #include "../MatrixChain.cpp"
+#include "../MergeSortTree.cpp"
 #include "../MillerRabin.cpp"
 #include "../Mint.cpp"
 #include "../NTT.cpp"
@@ -100,6 +101,32 @@ void ranges() {
     unordered_map<i64,int,custom_hash> freq;
     freq[-3]++;
     assert(freq[-3]==1);
+}
+
+void merge_sort_tree_checks() {
+    const MergeSortTree limits(vector<i64>{LLONG_MAX, LLONG_MIN, 0, LLONG_MAX});
+    assert(limits.query(0,4,LLONG_MIN,LLONG_MAX)==4);
+    assert(limits.query(0,4,LLONG_MAX,LLONG_MAX)==2);
+    assert(limits.count_less(0,4,LLONG_MIN)==0 && limits.count_leq(0,4,LLONG_MAX)==4);
+    assert(limits.kth(0,4,1)==LLONG_MIN && limits.kth(0,4,4)==LLONG_MAX);
+
+    mt19937 rng(123);
+    for (int n=0; n<=32; n++) {
+        vector<int> a(n);
+        for (int& x:a) x=int(rng()%11)-5;
+        const MergeSortTree st(a);
+        for (int l=0; l<=n; l++) for (int r=l; r<=n; r++) {
+            vector<int> b(a.begin()+l,a.begin()+r);
+            sort(b.begin(),b.end());
+            for (int k=1; k<=r-l; k++) assert(st.kth(l,r,k)==b[k-1]);
+            for (int x=-6; x<=6; x++) {
+                int y=int(rng()%13)-6;
+                assert(st.count_less(l,r,x)==count_if(b.begin(),b.end(),[&](int v){ return v<x; }));
+                assert(st.count_leq(l,r,x)==count_if(b.begin(),b.end(),[&](int v){ return v<=x; }));
+                assert(st.query(l,r,x,y)==count_if(b.begin(),b.end(),[&](int v){ return x<=v && v<=y; }));
+            }
+        }
+    }
 }
 
 void range_xor_checks() {
@@ -409,6 +436,7 @@ void math_checks() {
 
 int main() {
     ranges();
+    merge_sort_tree_checks();
     range_xor_checks();
     trees();
     graphs();

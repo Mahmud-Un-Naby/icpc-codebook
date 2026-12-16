@@ -17,6 +17,7 @@
 - [x] Select [BinaryLift.cpp](BinaryLift.cpp) as the sole binary lifting template.
 - [x] Review all 37 [CSES Mathematics tasks](https://cses.fi/problemset/), write [short derivations and formulas](CSESMath.md) and check the samples.
 - [x] Add the [range XOR basis](XorBasis.cpp) and compare both query methods against subset enumeration.
+- [x] Add a [merge sort tree](MergeSortTree.cpp) for static range counts and order statistics.
 - [ ] Compare alternatives in team practice and mark the entries below.
 - [ ] Format and proofread the PDF after team selection.
 
@@ -79,6 +80,7 @@ Problem names and IDs identify the CSES sources. Checkboxes mean **team review c
 - [ ] **[Recursive segment tree · assignment](SegTreeRecursive.cpp)** — Dynamic Range Sum Queries (1648). Point assignment and range sum over `[l,r)`.
 - [ ] **[Recursive segment tree · chmax](SegTreeChmax.cpp)** — Preli variant. Point maximum and range maximum, initially zero.
 - [ ] **[Lazy segment tree](SegTreeLazy.cpp)** — Range Updates and Sums (1735). Range add, set and sum. Zero is a valid assignment.
+- [ ] **[Merge sort tree](MergeSortTree.cpp)** — Static array, indices `[l,r)`. Count values below a threshold or within `[lo,hi]` in O(log² n). Find the kth smallest in O(log³ n).
 - [ ] **[XOR basis](XorBasis.cpp)** — Insert, test representability, get rank and maximize XOR.
 - [ ] **[Range XOR basis](XorBasis.cpp)** — Swap in the later pivot and filter by left endpoint. [Examples](XorBasis.md) for a sweep by right endpoint and saved prefixes in arbitrary query order.
 - [ ] **[Custom hash](CustomHash.cpp)** — SplitMix64 with a seed from `chrono::steady_clock`, fixed for the run.
