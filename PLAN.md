@@ -15,6 +15,7 @@
 - [x] Add [on-site debugging](Debugging.md), local logging and a reproducible stress test.
 - [x] Check the [Dhaka 2026 on-site reference rules 10–11](https://iubat.ac.bd/icpc/contest/rules).
 - [x] Select [BinaryLift.cpp](BinaryLift.cpp) as the sole binary lifting template.
+- [x] Review all 37 [CSES Mathematics tasks](https://cses.fi/problemset/), write [short derivations and formulas](CSESMath.md) and check the samples.
 - [ ] Compare alternatives in team practice and mark the entries below.
 - [ ] Format and proofread the PDF after team selection.
 
@@ -121,7 +122,16 @@ Problem names and IDs identify the CSES sources. Checkboxes mean **team review c
 - [ ] **[Fractions](Fraction.cpp)** — Normalized finite ratios. Cross products must fit signed 128-bit integers.
 - [ ] **[Convex hull](Geometry.cpp)** — Convex Hull (2195). Include boundary points once, including all-collinear input.
 
-### 7. Modular arithmetic and number theory
+### 7. Mathematics
+
+- [ ] **[CSES Mathematics](CSESMath.md)** — 31 problems with short derivations and formulas, plus [six quick lookups](CSESMath.md#quick-lookups). Select the most useful entries for print.
+  - [Divisors and representations](CSESMath.md#divisors-and-representations) — quotient blocks, divisor products, inclusion–exclusion, triangular numbers and four squares.
+  - [Counting and permutations](CSESMath.md#counting-and-permutations) — Josephus queries, ranking, cycle lengths, bracket reflection and rotational symmetry.
+  - [Powers and walks](CSESMath.md#powers-and-walks) — nested powers, Fibonacci doubling, dice sequences and walks of exactly k edges.
+  - [Probability](CSESMath.md#probability) — dice sums, empty squares, expected maxima, inversions and rounding ties to even.
+  - [Games](CSESMath.md#games) — Nim, even stairs, parity and splitting heaps.
+
+#### Modular arithmetic and number theory
 
 - [ ] **[Mint](Mint.cpp)** — Compile-time modulus. Division needs prime modulus and a nonzero divisor.
 - [ ] **[Factorials and inverse factorials](Combinations.cpp)** — Binomial Coefficients (1079). Precompute through a bound below the prime modulus.

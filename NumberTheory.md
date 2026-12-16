@@ -1,5 +1,7 @@
 # Number theory
 
+See [CSES divisors and representations](CSESMath.md#divisors-and-representations) for short derivations, including the modular product of divisors and the triangular number test.
+
 Let $n=\prod_i p_i^{a_i}$ with distinct prime factors and $n\ge 1$. Write $v_p(n)$ for the exponent of $p$ in $n$.
 
 ## From prime exponents

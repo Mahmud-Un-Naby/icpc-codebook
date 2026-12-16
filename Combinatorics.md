@@ -1,5 +1,7 @@
 # Combinatorics
 
+See [CSES counting and permutations](CSESMath.md#counting-and-permutations) for worked formulas, including fixed bracket prefixes, permutation ranks and grid rotations.
+
 Use $\binom nk=0$ for $k<0$, $n<0$ or $k>n$. Empty products and $0!$ equal one. [Combinations](Combinations.cpp) assumes a prime modulus greater than every factorial index.
 
 ## Choosing and arranging

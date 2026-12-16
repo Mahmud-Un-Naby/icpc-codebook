@@ -1,6 +1,6 @@
 # ICPC Dhaka Regional codebook
 
-[Topic index and review checklist](PLAN.md) · [On-site debugging](Debugging.md) · [Number theory](NumberTheory.md) · [Combinatorics](Combinatorics.md)
+[Topic index and review checklist](PLAN.md) · [On-site debugging](Debugging.md) · [CSES Mathematics](CSESMath.md) · [Number theory](NumberTheory.md) · [Combinatorics](Combinatorics.md)
 
 The templates target GNU C++17. Copy the snippet you need into a solution. Most files contain reusable functions or structs. [HLD](HLD.cpp) runs Path Queries II and [centroid decomposition](Centroid-Decomposition.cpp) runs Fixed-Length Paths I. The [centroid guide](Centroid-Decomposition.md) shows what to edit for pair counting and nearest-marked queries.
 
